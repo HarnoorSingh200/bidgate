@@ -1,0 +1,5 @@
+boto3>=1.43
+json_repair>=0.64
+pillow>=12.3
+pypdf>=7.2
+pypdfium2>=5.15

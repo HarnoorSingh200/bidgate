@@ -1,0 +1,264 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--asphalt);
+  font-size: 16px;
+}
+
+/* ---------------------------------------------------------------- bar */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.top {
+  background: var(--asphalt);
+  color: #fff;
+}
+.topInner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0 clamp(16px, 3vw, 32px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--hv-display);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.mark {
+  width: 30px;
+  height: 18px;
+  fill: var(--yellow);
+}
+.demoTag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #4a4d52;
+  color: #c9ccd1;
+  font-size: 13px;
+  font-weight: 600;
+}
+.exit {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: 10px;
+  border: 2px solid #4a4d52;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.exit svg {
+  width: 17px;
+  height: 17px;
+}
+.exit:hover {
+  border-color: var(--yellow);
+  background: #24262a;
+}
+.exit:focus-visible,
+.brand:focus-visible {
+  outline-color: var(--yellow);
+}
+.stripes {
+  height: 8px;
+  background: var(--stripes);
+  background-size: 62px 62px;
+}
+
+/* Step track: its own row, so the brand and the steps never crowd each other. */
+.track {
+  background: var(--white);
+  border-bottom: 2px solid var(--line);
+}
+.steps {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px clamp(16px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+.stepItem {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.stepItem:first-child {
+  flex: none;
+}
+.stepItem + .stepItem::before {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin: 0 12px;
+  background: var(--line);
+}
+.stepItem[data-done] + .stepItem::before,
+.stepItem[data-done]::before {
+  background: var(--go);
+}
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 16px 0 7px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.step:hover:not(:disabled) {
+  border-color: var(--line);
+}
+.step:disabled {
+  color: #9c9a92;
+  cursor: not-allowed;
+}
+.step[aria-current="step"] {
+  background: var(--yellow);
+  border-color: var(--asphalt);
+  color: var(--asphalt);
+}
+.stepNum {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--hv-display);
+  font-weight: 800;
+  font-size: 13px;
+  background: #ecebe5;
+  color: var(--ink-2);
+}
+.stepNum svg {
+  width: 15px;
+  height: 15px;
+}
+.step[aria-current="step"] .stepNum {
+  background: var(--asphalt);
+  color: var(--yellow);
+}
+.step[data-done] .stepNum {
+  background: var(--go);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .stepLabel {
+    display: none;
+  }
+  .step {
+    padding: 0 5px;
+  }
+  .step[aria-current="step"] {
+    padding-right: 14px;
+  }
+  .step[aria-current="step"] .stepLabel {
+    display: inline;
+  }
+  .demoTag {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------- main */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 32px) 96px;
+}
+.demoNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.demoNote::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--asphalt);
+}
+
+/* --------------------------------------------------------- reading */
+.reading {
+  min-height: calc(100vh - 220px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 0;
+}
+.readingInner {
+  width: min(760px, 100%);
+}
+.readingWho {
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 0;
+}
+.readingNum {
+  margin: 10px 0 0;
+  font-family: var(--hv-display);
+  font-weight: 900;
+  font-size: clamp(72px, 13vw, 180px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.readingOf {
+  margin: 8px 0 0;
+  font-family: var(--hv-display);
+  font-weight: 800;
+  font-size: clamp(20px, 2.4vw, 30px);
+  letter-spacing: -0.04em;
+}
+.readingTrack {
+  margin: 32px auto 0;
+  height: 18px;
+  border-radius: 999px;
+  border: 3px solid var(--asphalt);
+  overflow: hidden;
+  background: var(--white);
+}
+.readingFill {
+  height: 100%;
+  width: 0%;
+  background: var(--stripes);
+  background-size: 31px 31px;
+}
+.readingStage {
+  margin: 18px 0 0;
+  color: var(--mute);
+  min-height: 1.5em;
+}

@@ -1,0 +1,558 @@
+{
+  "title": "Springfield Justice Center Roof Replacement Project",
+  "ownerAgency": "City of Springfield",
+  "state": "OR",
+  "cityOrCounty": "Springfield",
+  "solicitationNumber": "P51060",
+  "primarySector": "Roofing & Envelope",
+  "secondarySectors": [
+    "Commercial Building",
+    "Electrical & MEP"
+  ],
+  "projectSummaryPlainEnglish": "Roof overlay of the entire Springfield Justice Center with a new PVC single-ply roof membrane assembly. Demolition of existing sheet metal components and installation of two new fall protection tie-off anchors.",
+  "estimatedValueUsd": null,
+  "estimatedValueDisplay": "Not Stated in Document",
+  "keyDates": {
+    "bidDueDate": {
+      "value": "April 11, 2023",
+      "status": "found",
+      "page": 4,
+      "section": "Invitation to Bid",
+      "quote": "Sealed bids will be received at City Hall Development and Public Works, Southeast Quad, Attn: Sam Kelly-Quattrocchi, Legislative & EcDev Analyst Contracts Analyst, 225 Fifth Street, Springfield, OR 97477, until, but no later than 2:00 pm Local Time, Tuesday April 11th, 2023, and opened immediately online in a Zoom meeting:",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "preBidMeeting": {
+      "value": "March 28, 2023 at 2:00 pm",
+      "isMandatory": false,
+      "status": "found",
+      "page": 4,
+      "section": "Invitation to Bid",
+      "quote": "A NON-MANDATORY pre-bid meeting will be conducted on Tuesday March 28. 2023 at 2:00 pm.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "rfiCutoffDate": {
+      "value": "April 3rd, 2023 at 11:00 am",
+      "status": "found",
+      "page": 4,
+      "section": "Invitation to Bid",
+      "quote": "The deadline for submitting questions regarding this Invitation to Bid is Monday April 3rd, 2023 at 11:00 am.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "completionDuration": {
+      "value": "May 4th, 2023 to November 30th, 2023",
+      "daysType": "calendar",
+      "status": "found",
+      "page": 7,
+      "section": "Bid Submittal, Terms and Declarations",
+      "quote": "The contractor shall complete the work under this Bid between May 4th, 2023 and November 30th, 2023.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    }
+  },
+  "structuredRequirements": {
+    "bidBondPct": {
+      "value": 10,
+      "display": "10%",
+      "condition": null,
+      "status": "found",
+      "page": 6,
+      "section": "Bid Submittal, Terms and Declarations",
+      "quote": "As required by ORS 279C.365(5) each Bid shall be accompanied by a Bid Bond, cash, or a certified or cashier’s check written upon a bank in good standing and in a form acceptable to the City, payable to the Finance Director of the City of Springfield, Oregon, in an amount equal to at least 10 percent of the total amount of the Bid.",
+      "plainEnglish": "Bid bond required at 10% of the total bid amount.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "performancePaymentBondPct": {
+      "value": 100,
+      "display": "100%",
+      "condition": null,
+      "status": "found",
+      "page": 18,
+      "section": "City Bonding",
+      "quote": "The bonds shall be in the amounts of one hundred percent (100%) of this Contract.",
+      "plainEnglish": "Performance and payment bonds required at 100% of the contract amount.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "generalLiabilityMinUsd": {
+      "value": 2000000,
+      "display": "$2,000,000",
+      "condition": null,
+      "status": "found",
+      "page": 19,
+      "section": "Insurance",
+      "quote": "The Contractor shall maintain in force for the duration of the Contract, to include the warranty period, a Commercial General Liability insurance policy written on an occurrence basis with limits not less than $2,000,000 per occurrence and $3,000,000 in the aggregate.",
+      "plainEnglish": "General liability insurance required with a minimum of $2,000,000 per occurrence.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "generalLiabilityAggregateUsd": {
+      "value": 3000000,
+      "display": "$3,000,000",
+      "condition": null,
+      "status": "found",
+      "page": 19,
+      "section": "Insurance",
+      "quote": "The Contractor shall maintain in force for the duration of the Contract, to include the warranty period, a Commercial General Liability insurance policy written on an occurrence basis with limits not less than $2,000,000 per occurrence and $3,000,000 in the aggregate.",
+      "plainEnglish": "General liability insurance required with a minimum aggregate of $3,000,000.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "umbrellaMinUsd": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "liquidatedDamagesPerDayUsd": {
+      "value": 500,
+      "display": "$500",
+      "condition": null,
+      "status": "found",
+      "page": 22,
+      "section": "Time is of the Essence",
+      "quote": "The Contractor shall be liable to the City of Springfield for fixed, agreed and liquidated damages for each and every calendar day of delay in the amount of $500 per day in accordance with Subsection 108.07 of the Standard Construction Specifications.",
+      "plainEnglish": "Liquidated damages of $500 per day for delays.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "prevailingWageRequired": {
+      "value": true,
+      "wageLaw": "ORS 279C.800 through 279C.870",
+      "wageScheduleAttached": null,
+      "status": "found",
+      "page": 7,
+      "section": "A1.8",
+      "quote": "fulfilling their obligations pertaining to these requirements throughout the administration of the Contract",
+      "plainEnglish": "Prevailing wage rates required as per ORS 279C.800 through 279C.870.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "plaRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "dbeMbeGoalPct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "buyAmericaBabaRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "selfPerformMinPct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "retainagePct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "bidValidityDays": {
+      "value": 60,
+      "display": "60 days",
+      "condition": null,
+      "status": "found",
+      "page": 7,
+      "section": "Bid Submittal, Terms and Declarations",
+      "quote": "This Bid will remain subject to acceptance for a period of 60 days after the bid opening, or for such longer period of time that the Bidder may agree to in writing upon request of the City.",
+      "plainEnglish": "Bid validity period is 60 days.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "licenseRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "submissionChannel": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    }
+  },
+  "commercialRisks": [
+    {
+      "id": "risk-1",
+      "category": "Indemnity",
+      "title": "Indemnity and Hold Harmless",
+      "severity": "high",
+      "plainEnglish": "Contractor must defend, indemnify, and hold harmless the City from all liability or loss.",
+      "actionHint": "Ensure adequate insurance coverage.",
+      "page": 18,
+      "section": "6",
+      "quote": "The Contractor shall defend, indemnify and hold harmless the City from and against all liability or loss and against all claims or actions based upon or arising out of damage or injury to persons or property caused by or sustained in connection with the performance of this Contract by the Contractor except, pursuant to ORS 30.140, for losses, claims, or actions resulting from the sole negligence of the City.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-2",
+      "category": "Insurance",
+      "title": "Inadequate Insurance",
+      "severity": "high",
+      "plainEnglish": "Failure to maintain required insurance coverages can lead to contract termination.",
+      "actionHint": "Verify and maintain all required insurance policies.",
+      "page": 21,
+      "section": null,
+      "quote": "Failure to maintain the proper insurance or provide notice of cancellation or material change shall, at the City’s option, be grounds for immediate termination of this Contract.",
+      "verifiedInText": true,
+      "quoteMatch": "exact"
+    },
+    {
+      "id": "risk-3",
+      "category": "Liquidated Damages",
+      "title": "Liquidated Damages for Failure to Report Spills",
+      "severity": "high",
+      "plainEnglish": "Contractor faces $500 per incident plus additional penalties for failure to report sewage spills.",
+      "actionHint": "Ensure proper reporting to avoid penalties.",
+      "page": 22,
+      "section": "9.A.2",
+      "quote": "The Contractor also agrees to liquidated damages in the amount of $500.00 per incident for failure to report sewage spills plus an amount sufficient to reimburse the City for any civil and administrative penalties paid by the City as a result of the Contractor's failure to report.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-4",
+      "category": "Liquidated Damages",
+      "title": "Liquidated Damages for Delay",
+      "severity": "high",
+      "plainEnglish": "Contractor faces $500 per day liquidated damages for delays.",
+      "actionHint": "Ensure timely completion to avoid penalties.",
+      "page": 22,
+      "section": "9.A.1",
+      "quote": "The Contractor shall be liable to the City of Springfield for fixed, agreed and liquidated damages for each and every calendar day of delay in the amount of $500 per day.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    },
+    {
+      "id": "risk-5",
+      "category": "Prevailing Wage",
+      "title": "Prevailing Wage Rate Requirements",
+      "severity": "high",
+      "plainEnglish": "Contractor must pay workers not less than the applicable prevailing wage rate.",
+      "actionHint": "Ensure compliance with wage rate laws.",
+      "page": 23,
+      "section": "10.B",
+      "quote": "Each worker in each trade or occupation employed in the performance of this Contract either by the Contractor, Subcontractor or other person doing or contracting to do or contracting for the whole or any part of the work on the Contract, must be paid not less than the applicable prevailing wage rate.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-6",
+      "category": "Insurance",
+      "title": "Insurance Requirements",
+      "severity": "high",
+      "plainEnglish": "Bidder must provide various insurance policies with specific coverage limits and endorsements, including general liability, auto liability, workers' compensation, and additional coverages as required.",
+      "actionHint": "Review and obtain required insurance policies.",
+      "page": 39,
+      "section": "A1.11",
+      "quote": "All insurance shall carry a rating of A- or better with A. M. Best and must be approved by the City as to terms, conditions and form prior to beginning work.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-7",
+      "category": "Schedule & Phasing",
+      "title": "Strict construction schedule",
+      "severity": "high",
+      "plainEnglish": "The project has a fixed start and end date, with continuous work required.",
+      "actionHint": "Plan resources and workforce accordingly.",
+      "page": 73,
+      "section": "1.5 SCHEDULE",
+      "quote": "Work shall commence after agreement is properly executed.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-8",
+      "category": "Payment & Retainage",
+      "title": "Payment Withholding",
+      "severity": "medium",
+      "plainEnglish": "Contracting agencies and general contractors are required to withhold 25% of amounts to Contractors if certified payrolls are not filed by the Contractor as required for work performed on projects subject to the prevailing wage rate law.",
+      "actionHint": "Ensure timely submission of certified payroll reports.",
+      "page": 45,
+      "section": "A1.15",
+      "quote": "Contracting agencies and general contractors are required to withhold 25% of amounts to Contractors if certified payrolls are not filed by the Contractor as required for work performed on projects subject to the prevailing wage rate law.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-9",
+      "category": "Schedule & Phasing",
+      "title": "Complex Roof Phasing",
+      "severity": "medium",
+      "plainEnglish": "The project involves multiple roof assemblies and sectors, requiring careful coordination and phasing to avoid conflicts and ensure smooth construction progress.",
+      "actionHint": "Review phasing plan and coordination requirements.",
+      "page": 155,
+      "section": null,
+      "quote": "COORDINATE TEMPORARY SHUTDOWN WITH THE OWNER.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    }
+  ],
+  "complianceChecklist": [
+    {
+      "id": "chk-1",
+      "item": "Submit Bid Bond",
+      "category": "Hard Disqualifier",
+      "mandatory": true,
+      "plainEnglish": "Failure to submit a Bid Bond may result in disqualification.",
+      "page": 6,
+      "section": "Bid Guarantee",
+      "quote": "As required by ORS 279C.365(5) each Bid shall be accompanied by a Bid Bond, cash, or a certified or cashier’s check written upon a bank in good standing and in a form acceptable to the City, payable to the Finance Director of the City of Springfield, Oregon, in an amount equal to at least 10 percent of the total amount of the Bid.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "item": "Acknowledge every addendum with your bid",
+      "category": "Bid Form",
+      "mandatory": true,
+      "plainEnglish": "An addendum is a change issued before bid day; a bid that does not acknowledge it can be rejected.",
+      "page": 13,
+      "section": null,
+      "quote": "Additionally, any addendums or revisions must be acknowledged and submitted with your Bid.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "id": "chk-2"
+    },
+    {
+      "id": "chk-3",
+      "item": "Submit First-Tier Subcontractor Disclosure Statement",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Bidder must disclose first-tier subcontractors if contract value exceeds $100,000.",
+      "page": 14,
+      "section": "5.2",
+      "quote": "Bidders are required to disclose information about certain first-tier subcontractors when the contract value for a Public Improvement is greater than $100,000 (see ORS 279C.370).",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-4",
+      "item": "Submit Non-Collusion Affidavit",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Bidder must certify that bid was arrived at independently without collusion.",
+      "page": 14,
+      "section": "5.4",
+      "quote": "The price(s) and amount of this bid have been arrived at independently and without consultation, communication, or agreement with any other contractor, bidder, or potential bidder except as disclosed on a separately attached statement.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-5",
+      "item": "Submit Certificate of Compliance Statement of Nondiscrimination",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Bidder must submit a certificate of compliance with nondiscrimination laws.",
+      "page": 14,
+      "section": "5.3",
+      "quote": "Pursuant to ORS 279A.110, that the bidder has not discriminated and will not discriminate against a disadvantaged business enterprise, a minority-owned business, a woman-owned business, a business that a service-disabled veteran owns, or an emerging small business in obtaining any required subcontracts.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-6",
+      "item": "Submit MWESB/DBE Voluntary Self-Declaration",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Bidder must submit a self-declaration form for MWESB/DBE participation.",
+      "page": 14,
+      "section": "5.3",
+      "quote": "The bidder understands that it may be disqualified from bidding on this public improvement project if the Agency finds that the bidder has violated subsection (1) of ORS 279A.110.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-7",
+      "item": "Complete Financial Responsibility Form",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Bidder must complete form to demonstrate financial responsibility.",
+      "page": 15,
+      "section": "5.8",
+      "quote": "In order to comply with the requirements of ORS279C.375 regarding the determination of bidder responsibility, completion of the Financial Responsibility Form included in the Invitation to Bid documents must be completed in full.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-8",
+      "item": "Include Statement on Prevailing Wage Compliance",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Bid must include a statement of compliance with prevailing wage rates.",
+      "page": 16,
+      "section": "6.2",
+      "quote": "No Bid will be received or considered by the City unless the Bid contains a statement by the Bidder as part of the Bid that the Bidder shall comply with provisions regarding prevailing rates of wages required by ORS 279C.840.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-9",
+      "item": "Submit copies of authorizations and licenses",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Required to be eligible to bid.",
+      "page": 85,
+      "section": "1.5 APPLICATIONS FOR PAYMENT",
+      "quote": "Copies of authorizations and licenses from authorities having jurisdiction for performance of the Work.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    }
+  ],
+  "preBidRfis": [
+    {
+      "id": "rfi-1",
+      "subject": "Retainage percentage",
+      "issueFound": "No retainage percentage (money held back from each payment) was found in the bid document.",
+      "draftQuestion": "Could you please confirm the retainage percentage that will be withheld from progress payments?",
+      "costOrRiskImpact": "Retainage affects cash flow, which the contractor has to price.",
+      "pages": [],
+      "quote": null,
+      "quoteMatch": null,
+      "verifiedInText": null,
+      "source": "missing_fact",
+      "topics": [
+        "retainagePct"
+      ]
+    },
+    {
+      "id": "rfi-2",
+      "subject": "Clarification on Hazardous Materials Handling",
+      "issueFound": "The document mentions that hazardous materials are not anticipated but provides instructions for handling if encountered. It's unclear if the contractor is responsible for the initial identification or if the owner is responsible for providing a pre-existing hazardous material survey.",
+      "draftQuestion": "Please clarify the responsibility for identifying and handling hazardous materials during the selective demolition process. Is the contractor expected to conduct an initial survey, or will the owner provide a pre-existing hazardous material survey? (Page 113)",
+      "costOrRiskImpact": "Understanding the responsibility for hazardous material identification and handling is crucial for budgeting and risk management.",
+      "topics": [
+        "hazardousMaterials"
+      ],
+      "pages": [
+        113
+      ],
+      "quote": "If suspected hazardous materials are encountered, do not disturb; immediately notify Consultant and Owner.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "source": "ambiguity"
+    }
+  ],
+  "regulatory2026Alerts": [
+    {
+      "rule": "USDOT DBE 2026 Rule",
+      "note": "Not Triggered: Municipal City of Springfield roofing contract; no federal USDOT highway funding or DBE goal detected (uses Oregon MWESB reporting only).",
+      "applies": false,
+      "page": 13
+    },
+    {
+      "rule": "Davis-Bacon 2026 Vacatur",
+      "note": "Not Triggered: Governed by Oregon BOLI State Prevailing Wage (ORS 279C.800–279C.870), not federal Davis-Bacon. Confirm current Oregon BOLI Lane County rate tables.",
+      "applies": false,
+      "page": 23
+    },
+    {
+      "rule": "FHWA BABA 55% & Federal PLA >=$35M",
+      "note": "Not Triggered: Local municipal building roof replacement; neither FHWA highway Buy America nor the $35M+ federal PLA threshold applies.",
+      "applies": false,
+      "page": 1
+    }
+  ],
+  "id": "springfield-or-complete-bid-book",
+  "filename": "springfield-or-complete-bid-book.pdf",
+  "totalPages": 170,
+  "extractionMeta": {
+    "method": "pypdf_vector",
+    "ocrPages": 32,
+    "pagesAnalyzed": 170,
+    "modelId": "us.amazon.nova-pro-v1:0",
+    "inputTokens": 80876,
+    "outputTokens": 4189,
+    "estimatedAwsCostUsd": 0.0781,
+    "textractCostUsd": 0.0,
+    "bedrockCostUsd": 0.0781,
+    "verifiedCitations": 29,
+    "totalCitationsChecked": 30,
+    "fileSizeMb": 11.21,
+    "requirementsRerun": {
+      "modelId": "us.amazon.nova-pro-v1:0",
+      "inputTokens": 140298,
+      "outputTokens": 9149
+    },
+    "pagesRead": 170,
+    "unreadablePages": [],
+    "blankPages": [],
+    "pagesSentToAi": 170,
+    "aiChunks": 5,
+    "insightsRerun": {
+      "modelId": "us.amazon.nova-pro-v1:0",
+      "inputTokens": 229808,
+      "outputTokens": 7384
+    }
+  },
+  "estimatedValueLowUsd": null,
+  "estimatedValueHighUsd": null,
+  "estimatedValuePage": null,
+  "estimatedValueQuote": null
+}

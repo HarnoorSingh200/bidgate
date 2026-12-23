@@ -1,0 +1,36 @@
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets / env
+.env*
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Page images made by the highlight script (rebuilt on demand; the site uses web/public/pages)
+pipeline/cache/rendered-pages/
+pipeline/cache/exports/
+
+# Uncropped screenshots (they show other projects)
+Screenshot (*.png

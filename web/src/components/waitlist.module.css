@@ -1,0 +1,30 @@
+/* Waitlist form, shared by the home page and the end of the demo. */
+.form {
+  display: grid;
+  gap: 16px;
+}
+.note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.done {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  outline: none;
+}
+.done > div {
+  display: grid;
+  gap: 6px;
+}
+.done svg {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}

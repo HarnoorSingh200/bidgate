@@ -1,0 +1,138 @@
+Deploying to App "bidgate"
+-> Uploading files
+OK Files uploaded in 45s
+
+DeploymentID j3n0ih4hwv created in Environment production!
+  Visit:    URL Pending
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/bidgate/deployments/production/j3n0ih4hwv
+The deployment URL will be shown once the deployment completes.
+  -> Queued...
+2026-12-23T14:12:43.134000Z - [auth] LOG: validated: providers=none; trusted origins=default (the branch's own origin); OAuth callbacks: none; email=on
+2026-12-23T14:12:43.168000Z - [migrate] LOG: statement: -- People who asked to hear from BidGate first.\ncreate table public.waitlist (\n  id        bigint generated always as identity primary key,\n  email     text not null unique check (char_length(email) <= 254 and email = lower(email)),\n  company   text check (char_length(company) <= 120),\n  source    text not null check (source in ('home', 'demo')),\n  joined_at timestamptz not null default now()\n);\n\n-- Emails are private. Row level security is on with no policies, and the browser roles\n-- (anon, authenticated) get no grant, so the public key can neither read nor add rows.\n-- Only our own server code (service_role, signed with the app's AWS role) can use the table.\nalter table public.waitlist enable row level security;\nrevoke all on public.waitlist from anon, authenticated;\ngrant select, insert, update on public.waitlist to service_role;\n
+2026-12-23T14:12:43.209000Z - [migrate] NOTICE: amplify: row level security auto-enabled on public.waitlist; add a policy or it returns no rows to anon/authenticated
+2026-12-23T14:12:43.273000Z - [migrate] LOG: statement: -- A tiny question the daily keep-awake job asks (infra/keep-awake.yaml), so the free\n-- database is never unused for 7 days. It returns the time and touches no table.\ncreate function public.ping() returns timestamptz\n  language sql stable security invoker set search_path = ''\n  as $$ select pg_catalog.now() $$;\n\nrevoke all on function public.ping() from public, authenticated;\ngrant execute on function public.ping() to anon;\n
+  -> In progress...
+  OK Migrations applied in 22s (2 applied)
+2026-12-23T14:13:06.687088Z - > npm ci
+2026-12-23T14:13:08.081973Z - npm warn ERESOLVE overriding peer dependency
+2026-12-23T14:13:08.082852Z - npm warn While resolving: eslint-plugin-import@2.32.0
+2026-12-23T14:13:08.082858Z - npm warn Found: eslint@10.17.0
+2026-12-23T14:13:08.082861Z - npm warn node_modules/eslint
+2026-12-23T14:13:08.082863Z - npm warn   dev eslint@"^10" from the root project
+2026-12-23T14:13:08.082865Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-23T14:13:08.082867Z - npm warn
+2026-12-23T14:13:08.082869Z - npm warn Could not resolve dependency:
+2026-12-23T14:13:08.082870Z - npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-23T14:13:08.082872Z - npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+2026-12-23T14:13:08.082874Z - npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+2026-12-23T14:13:08.082876Z - npm warn   node_modules/eslint-config-next
+2026-12-23T14:13:08.082877Z - npm warn   1 more (eslint-import-resolver-typescript)
+2026-12-23T14:13:08.082879Z - npm warn
+2026-12-23T14:13:08.082881Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-23T14:13:08.082882Z - npm warn node_modules/eslint
+2026-12-23T14:13:08.082884Z - npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-23T14:13:08.082885Z - npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+2026-12-23T14:13:08.082887Z - npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+2026-12-23T14:13:08.082888Z - npm warn     node_modules/eslint-config-next
+2026-12-23T14:13:08.082889Z - npm warn     1 more (eslint-import-resolver-typescript)
+2026-12-23T14:13:08.113501Z - npm warn ERESOLVE overriding peer dependency
+2026-12-23T14:13:08.113988Z - npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+2026-12-23T14:13:08.113998Z - npm warn Found: eslint@10.17.0
+2026-12-23T14:13:08.114002Z - npm warn node_modules/eslint
+2026-12-23T14:13:08.114003Z - npm warn   dev eslint@"^10" from the root project
+2026-12-23T14:13:08.114005Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-23T14:13:08.114006Z - npm warn
+2026-12-23T14:13:08.114007Z - npm warn Could not resolve dependency:
+2026-12-23T14:13:08.114009Z - npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-23T14:13:08.114010Z - npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+2026-12-23T14:13:08.114011Z - npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+2026-12-23T14:13:08.114014Z - npm warn   node_modules/eslint-config-next
+2026-12-23T14:13:08.114086Z - npm warn
+2026-12-23T14:13:08.114104Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-23T14:13:08.114108Z - npm warn node_modules/eslint
+2026-12-23T14:13:08.114111Z - npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-23T14:13:08.114114Z - npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+2026-12-23T14:13:08.114117Z - npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+2026-12-23T14:13:08.114119Z - npm warn     node_modules/eslint-config-next
+2026-12-23T14:13:08.138890Z - npm warn ERESOLVE overriding peer dependency
+2026-12-23T14:13:08.139337Z - npm warn While resolving: eslint-plugin-react@7.37.5
+2026-12-23T14:13:08.139345Z - npm warn Found: eslint@10.17.0
+2026-12-23T14:13:08.139348Z - npm warn node_modules/eslint
+2026-12-23T14:13:08.139351Z - npm warn   dev eslint@"^10" from the root project
+2026-12-23T14:13:08.139353Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-23T14:13:08.139356Z - npm warn
+2026-12-23T14:13:08.139357Z - npm warn Could not resolve dependency:
+2026-12-23T14:13:08.139359Z - npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-23T14:13:08.139360Z - npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+2026-12-23T14:13:08.139362Z - npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+2026-12-23T14:13:08.139364Z - npm warn   node_modules/eslint-config-next
+2026-12-23T14:13:08.139365Z - npm warn
+2026-12-23T14:13:08.139367Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-23T14:13:08.139369Z - npm warn node_modules/eslint
+2026-12-23T14:13:08.139370Z - npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-23T14:13:08.139372Z - npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+2026-12-23T14:13:08.139373Z - npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+2026-12-23T14:13:08.139374Z - npm warn     node_modules/eslint-config-next
+2026-12-23T14:13:17.061866Z - added 497 packages in 10s
+2026-12-23T14:13:20.599883Z - > npx @aws-amplifygen3/adapter-nextjs
+2026-12-23T14:13:21.202632Z - npm warn exec The following package was not found and will be installed: @aws-amplifygen3/adapter-nextjs@1.1.1
+2026-12-23T14:13:25.409666Z - App directory: /tmp/build-agent/0159f95f-5bf8-48e8-93a7-cc8590b1f44f/extracted
+2026-12-23T14:13:25.409883Z - Next.js version : 16.5.3
+2026-12-23T14:13:25.410442Z - ┌──────────────────────────────────┐
+2026-12-23T14:13:25.410462Z - │ OpenNext — Running Next.js build │
+2026-12-23T14:13:25.410465Z - └──────────────────────────────────┘
+2026-12-23T14:13:25.501032Z - > bidgate-web@0.1.0 build
+2026-12-23T14:13:25.501042Z - > next build
+2026-12-23T14:13:25.762773Z - ▲ Next.js 16.5.3 (Turbopack)
+2026-12-23T14:13:25.901017Z -   Applying modifyConfig from amplify-nextjs-adapter
+2026-12-23T14:13:25.903574Z - ✓ Running next.config.ts took 140ms
+2026-12-23T14:13:25.908921Z - Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-23T14:13:25.908935Z - This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-23T14:13:25.908998Z - You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-23T14:13:25.909005Z - https://nextjs.org/telemetry
+2026-12-23T14:13:25.963963Z -   Creating an optimized production build ...
+2026-12-23T14:13:30.121048Z - ✓ Compiled successfully in 4.2s
+2026-12-23T14:13:30.124588Z -   Running TypeScript ...
+2026-12-23T14:13:33.827026Z -   Finished TypeScript in 3.7s ...
+2026-12-23T14:13:33.829777Z -   Collecting page data using 3 workers ...
+2026-12-23T14:13:34.135914Z -   Generating static pages using 3 workers (0/6) ...
+2026-12-23T14:13:34.324668Z -   Generating static pages using 3 workers (1/6) 
+2026-12-23T14:13:34.344580Z -   Generating static pages using 3 workers (2/6) 
+2026-12-23T14:13:34.386229Z -   Generating static pages using 3 workers (4/6) 
+2026-12-23T14:13:34.387284Z - ✓ Generating static pages using 3 workers (6/6) in 251ms
+2026-12-23T14:13:34.390693Z -   Finalizing page optimization ...
+2026-12-23T14:13:34.422980Z -   Running onBuildComplete from amplify-nextjs-adapter
+2026-12-23T14:13:34.425477Z - [nextjs] Build complete. Next.js 16.5.3, build ID: H8Iz0UbpwudpPJeQ9koI9
+2026-12-23T14:13:34.428065Z - [nextjs] Accepted native server trace at /tmp/build-agent/0159f95f-5bf8-48e8-93a7-cc8590b1f44f/extracted/.next/next-server.js.nft.json.
+2026-12-23T14:13:34.428083Z - [nextjs] Validating source filepaths...
+2026-12-23T14:13:34.432306Z - [nextjs] Processing static assets...
+2026-12-23T14:13:34.445225Z - [nextjs] Copied 58 static asset(s) to /tmp/build-agent/0159f95f-5bf8-48e8-93a7-cc8590b1f44f/extracted/.amplify/static
+2026-12-23T14:13:34.678741Z - [nextjs] Copied public/ assets to /tmp/build-agent/0159f95f-5bf8-48e8-93a7-cc8590b1f44f/extracted/.amplify/static
+2026-12-23T14:13:34.678761Z - [nextjs] Generating compute bundle...
+2026-12-23T14:13:35.014075Z - [nextjs] Compute bundle generated at /tmp/build-agent/0159f95f-5bf8-48e8-93a7-cc8590b1f44f/extracted/.amplify/compute/default
+2026-12-23T14:13:35.016871Z - [nextjs] Validating compute entrypoint closure...
+2026-12-23T14:13:35.017422Z - [nextjs] Validating bundle sizes...
+2026-12-23T14:13:35.031240Z - [nextjs] Generating hosting manifest...
+2026-12-23T14:13:35.064255Z - [nextjs] Validating output filepaths...
+2026-12-23T14:13:35.078796Z - [nextjs] Build complete. Amplify deployment artifacts ready at /tmp/build-agent/0159f95f-5bf8-48e8-93a7-cc8590b1f44f/extracted/.amplify
+2026-12-23T14:13:35.218009Z - Route (app)
+2026-12-23T14:13:35.218020Z - ┌ ○ /
+2026-12-23T14:13:35.218022Z - ├ ○ /_not-found
+2026-12-23T14:13:35.218024Z - ├ ƒ /api/waitlist
+2026-12-23T14:13:35.218025Z - └ ○ /demo
+2026-12-23T14:13:35.218164Z - ○  (Static)   prerendered as static content
+2026-12-23T14:13:35.218171Z - ƒ  (Dynamic)  server-rendered on demand
+2026-12-23T14:13:35.242553Z - Next.js build complete.
+  OK Built in 30s
+  OK Deployed in 9.8s
+  OK Deployment succeeded! (1m 04s)
+
+DeploymentID j3n0ih4hwv created in Environment production!
+  Visit:    https://bidgate.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/bidgate/deployments/production/j3n0ih4hwv
+A new URL can take up to a minute to reach every edge location, so the first visitors may see intermittent errors. No action is needed.
+OK Backend READY on branch production: 2 migrations applied (newest 20261223140819_add_ping); /health answers 200 after 1s
+OK https://bidgate.amplify.app answers 200 after 2s
+Warning: Security lint NOT run: row level security on the migrated tables was not checked.
+  Why: The lint runs psql in the local backend image, and this machine has no verified one for this app yet. The first db lint pulls the image once, and every deploy after it lints without a pull. To lint without a container, use a psql 16+ on this machine: set AWS_AMPLIFY_PSQL_BIN to its path, which every deploy reads, or pass --psql <path> to 'aws amplifygen3 db lint --env production'.
+  Run it: aws amplifygen3 db lint --env production

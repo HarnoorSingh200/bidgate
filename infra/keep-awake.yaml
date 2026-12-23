@@ -1,0 +1,97 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: BidGate keep-awake job. Once a day a small Lambda asks the waitlist database for the time, so the free database is not paused after 7 unused days.
+
+Parameters:
+  BackendUrl:
+    Type: String
+    Description: Production BackendUrl from "aws amplifygen3 backend info -e production"
+    AllowedPattern: "https://.+"
+  PublishableKey:
+    Type: String
+    NoEcho: true
+    Description: Production PublishableKey from the same command. It can only call ping(); it can't reach the waitlist.
+
+Resources:
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/bidgate-keep-awake
+      RetentionInDays: 90
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: write-own-logs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt LogGroup.Arn
+
+  Function:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: bidgate-keep-awake
+      Runtime: nodejs24.x
+      Handler: index.handler
+      MemorySize: 128
+      Timeout: 45
+      Role: !GetAtt FunctionRole.Arn
+      LoggingConfig: { LogGroup: !Ref LogGroup }
+      Environment:
+        Variables:
+          BACKEND_URL: !Ref BackendUrl
+          PUBLISHABLE_KEY: !Ref PublishableKey
+      Code:
+        ZipFile: |
+          exports.handler = async () => {
+            const res = await fetch(`${process.env.BACKEND_URL}/rest/rpc/ping`, {
+              method: "POST",
+              headers: { apikey: process.env.PUBLISHABLE_KEY, "Content-Type": "application/json" },
+              body: "{}",
+              signal: AbortSignal.timeout(40000),
+            });
+            const body = await res.text();
+            // Throwing marks the run as failed, and AWS tries it again twice.
+            if (!res.ok) throw new Error(`Database did not answer: ${res.status} ${body.slice(0, 200)}`);
+            console.log(`Database is awake. Its time: ${body}`);
+            return { ok: true, databaseTime: JSON.parse(body) };
+          };
+
+  ScheduleRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } }
+      Policies:
+        - PolicyName: run-keep-awake
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt Function.Arn
+
+  DailySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: bidgate-keep-awake-daily
+      Description: Runs the BidGate keep-awake Lambda once a day
+      ScheduleExpression: rate(1 day)
+      FlexibleTimeWindow: { Mode: "OFF" }
+      Target:
+        Arn: !GetAtt Function.Arn
+        RoleArn: !GetAtt ScheduleRole.Arn

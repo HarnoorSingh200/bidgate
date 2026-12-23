@@ -1,0 +1,529 @@
+{
+  "title": "Def. Maint: Roads, Parking Lots, Sidewalks, Walkways - Roads and Lot E",
+  "ownerAgency": "Francis Marion University",
+  "state": "SC",
+  "cityOrCounty": "Florence",
+  "solicitationNumber": "H18-9584-MJ-B2",
+  "primarySector": "Sitework & Paving",
+  "secondarySectors": [
+    "Civil & Highway"
+  ],
+  "projectSummaryPlainEnglish": "Full depth reclamation and milling of roadways and parking lot E on Francis Marion University's main campus.",
+  "estimatedValueUsd": 1750000,
+  "estimatedValueDisplay": "$1,500,000 to $2,000,000",
+  "keyDates": {
+    "bidDueDate": {
+      "value": "04/25/2024",
+      "status": "found",
+      "page": 4,
+      "section": "SE-310",
+      "quote": "BID/SUBMITTAL DUE DATE: 04/25/2024 TIME: 02:00 PM",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "preBidMeeting": {
+      "value": "04/11/2024",
+      "isMandatory": true,
+      "status": "found",
+      "page": 4,
+      "section": "SE-310",
+      "quote": "PRE-BID DATE: 04/11/2024 TIME: 10:00 AM",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "rfiCutoffDate": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "completionDuration": {
+      "value": "90 Calendar Days",
+      "daysType": "calendar",
+      "status": "found",
+      "page": 22,
+      "section": "SE-330",
+      "quote": "Bidder agrees to substantially complete the Work within 90 Calendar Days from the Date of Commencement, subject to adjustments as provided in the Contract Documents.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    }
+  },
+  "structuredRequirements": {
+    "bidBondPct": {
+      "value": 5,
+      "display": "5%",
+      "condition": null,
+      "status": "found",
+      "page": 4,
+      "section": "SE-310",
+      "quote": "BID SECURITY IS REQUIRED IN AN AMOUNT NOT LESS THAN 5% OF THE BASE BID.",
+      "plainEnglish": "Bid bond required at 5% of the base bid.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "performancePaymentBondPct": {
+      "value": 100,
+      "display": "100%",
+      "condition": null,
+      "status": "found",
+      "page": 4,
+      "section": "SE-310",
+      "quote": "PERFORMANCE AND LABOR & MATERIAL PAYMENT BONDS: The successful Contractor will be required to provide Performance and Labor and Material Payment Bonds, each in the amount of 100% of the Contract Price.",
+      "plainEnglish": "Performance and payment bonds required at 100% of the contract price.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "generalLiabilityMinUsd": {
+      "value": 1000000,
+      "display": "$1,000,000",
+      "condition": null,
+      "status": "found",
+      "page": 36,
+      "section": "Exhibit A",
+      "quote": "Commercial General Liability insurance for the Project written on an occurrence form with policy limits of not less than $1,000,000 each occurrence",
+      "plainEnglish": "General liability insurance required with a minimum of $1,000,000 per occurrence.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "generalLiabilityAggregateUsd": {
+      "value": 1000000,
+      "display": "$1,000,000",
+      "condition": null,
+      "status": "found",
+      "page": 36,
+      "section": "Exhibit A",
+      "quote": "Commercial General Liability insurance for the Project written on an occurrence form with policy limits of not less than $1,000,000 general aggregate",
+      "plainEnglish": "General liability insurance required with a general aggregate limit of $1,000,000.",
+      "quoteMatch": "close",
+      "verifiedInText": false,
+      "valueInQuote": true
+    },
+    "umbrellaMinUsd": {
+      "value": 3000000,
+      "display": "$3,000,000",
+      "condition": null,
+      "status": "found",
+      "page": 37,
+      "section": "Exhibit A",
+      "quote": "The umbrella policy limits shall not be less than $3,000,000.",
+      "plainEnglish": "Umbrella liability insurance required with a minimum limit of $3,000,000.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "liquidatedDamagesPerDayUsd": {
+      "value": 500,
+      "display": "$500",
+      "condition": null,
+      "status": "found",
+      "page": 22,
+      "section": "SE-330",
+      "quote": "Bidder further agrees that from the compensation to be paid, the Agency shall retain as Liquidated Damages the amount of $500 for each Calendar Day the actual construction time required to achieve Substantial Completion exceeds the specified or adjusted time for Substantial Completion as provided in the Contract Documents.",
+      "plainEnglish": "Liquidated damages of $500 per calendar day for delays in substantial completion.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "prevailingWageRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "plaRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "dbeMbeGoalPct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "buyAmericaBabaRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "selfPerformMinPct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "retainagePct": {
+      "value": 3.5,
+      "display": "3.5%",
+      "condition": null,
+      "status": "found",
+      "page": 28,
+      "section": "5.1.7.1",
+      "quote": "the Owner may withhold three and one-half percent (3.5%), as retainage, from the payment otherwise due",
+      "plainEnglish": "Retainage of 3.5% may be withheld from each progress payment.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "bidValidityDays": {
+      "value": 60,
+      "display": "60 Days",
+      "condition": null,
+      "status": "found",
+      "page": 20,
+      "section": "SE-330, LUMP SUM BID FORM",
+      "quote": "Bidder agrees that this Bid, including all Bid Alternates, if any, may not be revoked or withdrawn after the opening of bids, and shall remain open for acceptance for a period of 60 Days following the Bid Date.",
+      "plainEnglish": "Bid validity period is 60 days.",
+      "quoteMatch": "close",
+      "verifiedInText": false,
+      "valueInQuote": true
+    },
+    "licenseRequired": {
+      "value": "Roadway Pavement",
+      "status": "found",
+      "page": 99,
+      "section": "3.0 CONTRACTOR QUALIFICATIONS",
+      "quote": "Contractors shall have a classification of Roadway Pavement.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "submissionChannel": {
+      "value": "Hand-delivery or mail service",
+      "status": "found",
+      "page": 4,
+      "section": "SE-310, Invitation for Design-Bid-Build Construction Services",
+      "quote": "Agency WILL NOT accept Bids sent via email. All questions & correspondence concerning this Invitation shall be addressed to the A/E.",
+      "plainEnglish": "Bids must be submitted via hand-delivery or mail service, not email.",
+      "verifiedInText": true,
+      "quoteMatch": "exact"
+    }
+  },
+  "commercialRisks": [
+    {
+      "id": "risk-1",
+      "category": "Liquidated Damages",
+      "title": "Liquidated Damages for Late Completion",
+      "severity": "high",
+      "plainEnglish": "Bidder agrees to pay $500 per day as liquidated damages if construction exceeds the specified completion time.",
+      "actionHint": "Plan for timely completion to avoid liquidated damages.",
+      "page": 22,
+      "section": "9.9(b)",
+      "quote": "Bidder further agrees that from the compensation to be paid, the Agency shall retain as Liquidated Damages the amount of $500 for each Calendar Day the actual construction time required to achieve Substantial Completion exceeds the specified or adjusted time for Substantial Completion as provided in the Contract Documents.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-2",
+      "category": "Insurance",
+      "title": "Inadequate Insurance",
+      "severity": "high",
+      "plainEnglish": "Failure to maintain required insurance can lead to financial liability and project delays.",
+      "actionHint": "Verify and maintain all required insurance coverages.",
+      "page": 36,
+      "section": "AIA Document A101 Exhibit A",
+      "quote": "The Contractor shall purchase and maintain the following types and limits of insurance from an insurance company or insurance companies lawfully authorized to issue insurance in the jurisdiction where the Project is located.",
+      "verifiedInText": true,
+      "quoteMatch": "exact"
+    },
+    {
+      "id": "risk-3",
+      "category": "Indemnity",
+      "title": "Indemnification for Bodily Injury and Property Damage",
+      "severity": "high",
+      "plainEnglish": "Contractor must indemnify and hold harmless the Owner, Architect, and others from claims, damages, losses, and expenses due to bodily injury, sickness, disease, death, or property damage caused by the Contractor's negligent acts or omissions.",
+      "actionHint": "Review insurance coverage and liability clauses.",
+      "page": 59,
+      "section": "3.18",
+      "quote": "Contractor shall indemnify and hold harmless the Owner, Architect, Architect’s consultants, and agents and employees of any of them from and against claims, damages, losses, and expenses, including but not limited to attorneys’ fees, arising out of or resulting from performance of the Work, provided that such claim, damage, loss, or expense is attributable to bodily injury, sickness, disease or death, or to injury to or destruction of tangible property (other than the Work itself) including loss of use resulting therefrom, but only to the extent caused by the negligent acts or omissions of the Contractor, a Subcontractor, anyone directly or indirectly employed by them, or anyone for whose acts they may be liable, regardless of whether or not such claim, damage, loss, or expense is caused in part by a party indemnified hereunder.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    },
+    {
+      "id": "risk-4",
+      "category": "Payment & Retainage",
+      "title": "Payment withheld for non-compliance",
+      "severity": "high",
+      "plainEnglish": "The Architect can withhold payment if the Contractor fails to meet certain conditions, such as not providing required documentation or if there are defects in the work.",
+      "actionHint": "Ensure all required documentation is submitted and work is compliant.",
+      "page": 70,
+      "section": "9.5.1",
+      "quote": "The Architect shall withhold a Certificate for Payment in whole or in part, to the extent reasonably necessary to protect the Owner, if in the Architect’s opinion the representations to the Owner required by Section 9.4.2 cannot be made.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-5",
+      "category": "Indemnity",
+      "title": "Indemnity for hazardous materials",
+      "severity": "high",
+      "plainEnglish": "The Contractor must indemnify the Owner for any losses due to hazardous materials brought to the site by the Contractor.",
+      "actionHint": "Ensure proper handling and disposal of hazardous materials.",
+      "page": 75,
+      "section": "10.3.5",
+      "quote": "In addition to its obligations under Section 3.18, the Contractor shall reimburse the Owner for the cost and expense the Owner incurs (1) for remediation of hazardous materials or substances the Contractor brings to the site and negligently handles, or (2) where the Contractor fails to perform its obligations under Section 10.3.1, except to the extent that the cost and expense are due to the Owner’s fault or negligence.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-6",
+      "category": "Indemnity",
+      "title": "Contractor Indemnity",
+      "severity": "high",
+      "plainEnglish": "Contractor must indemnify, defend, hold harmless, and reimburse the Owner, Engineer, and their agents for any losses, liabilities, judgments, expenses, costs, and claims for damages arising from the Contractor's actions or failures.",
+      "actionHint": "Review indemnity clause for potential financial exposure.",
+      "page": 100,
+      "section": "7.0",
+      "quote": "The Contractor agrees to and fully indemnify, defend, hold harmless and reimburse the Owner, the Engineer and their respective agents, employees and successors from and against any and all losses, liabilities, judgments, expenses, costs and all claims for damages of any nature whatsoever.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    },
+    {
+      "id": "risk-7",
+      "category": "Indemnity",
+      "title": "Indemnification Obligation",
+      "severity": "high",
+      "plainEnglish": "Contractor must indemnify the Owner for any claims arising from negligence or improper construction methods.",
+      "actionHint": "Ensure proper construction methods and maintain adequate insurance.",
+      "page": 102,
+      "section": "Special Provisions",
+      "quote": "The Contractor shall indemnify and hold harmless the Owner or the Engineer acting in behalf of the Owner from all suits and actions that may be brought against it by reason of any injury, or alleged injury, to the person or property of another resulting from negligence or carelessness in the execution of the work.",
+      "verifiedInText": false,
+      "quoteMatch": "close"
+    },
+    {
+      "id": "risk-8",
+      "category": "Liquidated Damages",
+      "title": "Failure to Meet Substantial Completion Date",
+      "severity": "high",
+      "plainEnglish": "Contractor may face liquidated damages for not meeting the substantial completion date.",
+      "actionHint": "Ensure timely completion to avoid penalties.",
+      "page": 113,
+      "section": "45.1",
+      "quote": "Liquidated damages may be assessed for Contractor’s failure to meet the Substantial Completion date.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-9",
+      "category": "Schedule & Phasing",
+      "title": "Schedule Adherence",
+      "severity": "medium",
+      "plainEnglish": "Non-compliance with the construction schedule can lead to delays and financial penalties.",
+      "actionHint": "Submit and adhere to a detailed construction schedule.",
+      "page": 120,
+      "section": "Progress Schedule",
+      "quote": "Work shall be performed in accordance with the Pre-Bid Construction Schedule.",
+      "verifiedInText": true,
+      "quoteMatch": "exact"
+    },
+    {
+      "id": "risk-10",
+      "category": "Payment & Retainage",
+      "title": "Retainage on Final Payment",
+      "severity": "medium",
+      "plainEnglish": "The Construction Manager may withhold 3.5% retainage until all close-out materials are submitted.",
+      "actionHint": "Ensure all close-out materials are submitted promptly.",
+      "page": 154,
+      "section": null,
+      "quote": "The Construction Manager may continue to withhold 3.5% retainage from the Contractor until all outstanding close-out materials are submitted to the Construction Manager.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    }
+  ],
+  "complianceChecklist": [
+    {
+      "id": "chk-1",
+      "item": "Submit a bid bond or certified cashier's check for 5% of the base bid.",
+      "category": "Hard Disqualifier",
+      "mandatory": true,
+      "plainEnglish": "Failure to submit required bid security results in bid rejection.",
+      "page": 13,
+      "section": "4.2.1",
+      "quote": "If required by the invitation to bid, each Bid shall be accompanied by a bid security in an amount of not less than five percent of the Base Bid.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-2",
+      "item": "Pledge to enter into a contract and furnish required bonds.",
+      "category": "Hard Disqualifier",
+      "mandatory": true,
+      "plainEnglish": "Refusal to enter into a contract or furnish bonds results in forfeiture of bid security.",
+      "page": 13,
+      "section": "4.2.2",
+      "quote": "The Bidder pledges to enter into a Contract with the Owner on the terms stated in the Bid and shall, if required, furnish bonds covering the faithful performance of the Contract and payment of all obligations arising thereunder.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-3",
+      "item": "Submit bid in a sealed opaque envelope.",
+      "category": "Hard Disqualifier",
+      "mandatory": true,
+      "plainEnglish": "Incorrect bid submission method results in bid rejection.",
+      "page": 13,
+      "section": "4.3.1",
+      "quote": "All paper copies of the Bid, the bid security, and any other documents required to be submitted with the Bid shall be enclosed in a sealed opaque envelope.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-4",
+      "item": "Submit bid by the specified date, time, and place.",
+      "category": "Hard Disqualifier",
+      "mandatory": true,
+      "plainEnglish": "Late or incorrect bid submission results in bid rejection.",
+      "page": 13,
+      "section": "4.3.3",
+      "quote": "Bids shall be submitted by the date and time and at the place indicated in the invitation to bid. Bids submitted after the date and time for receipt of Bids, or at an incorrect place, will not be accepted.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-5",
+      "item": "Identify subcontractors in Section 7 of the Bid Form.",
+      "category": "Hard Disqualifier",
+      "mandatory": true,
+      "plainEnglish": "Failure to properly fill out Section 7 may result in bid rejection.",
+      "page": 13,
+      "section": "4.1.6",
+      "quote": "Bidder must follow the instructions in the Bid Form for filling out this section of the Bid Form. Failure to properly fill out Section 7 may result in rejection of Bidder's bid as non-responsive.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-6",
+      "item": "Ensure subcontractors are licensed as required by law.",
+      "category": "Hard Disqualifier",
+      "mandatory": true,
+      "plainEnglish": "Unlicensed subcontractors result in bid rejection.",
+      "page": 13,
+      "section": "4.1.7",
+      "quote": "Contractors and subcontractors listed in Section 7 of the Bid Form who are required by the South Carolina Code of Laws to be licensed, must be licensed as required by law at the time of bidding.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "item": "Acknowledge every addendum with your bid",
+      "category": "Bid Form",
+      "mandatory": true,
+      "plainEnglish": "An addendum is a change issued before bid day; a bid that does not acknowledge it can be rejected.",
+      "page": 20,
+      "section": null,
+      "quote": "Bidder acknowledges the receipt of the following Addenda to the Bidding Documents and has incorporated the effects of \nsaid Addenda into this Bid:",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "id": "chk-7"
+    }
+  ],
+  "preBidRfis": [
+    {
+      "id": "rfi-1",
+      "subject": "Deadline for bidder questions",
+      "issueFound": "No deadline for submitting questions (RFIs) was found in the bid document.",
+      "draftQuestion": "Could you please confirm the last date and time for bidders to submit questions?",
+      "costOrRiskImpact": "A question sent after the deadline may not be answered.",
+      "pages": [],
+      "quote": null,
+      "quoteMatch": null,
+      "verifiedInText": null,
+      "source": "missing_fact",
+      "topics": [
+        "rfiCutoffDate"
+      ]
+    }
+  ],
+  "regulatory2026Alerts": [
+    {
+      "rule": "USDOT DBE 2026 Rule",
+      "note": "Not Triggered: South Carolina state university campus paving project ($1.5M–$2M); not federally funded by USDOT.",
+      "applies": false,
+      "page": 1
+    },
+    {
+      "rule": "Davis-Bacon 2026 Vacatur",
+      "note": "Not Triggered: Prevailing wage is not required on this South Carolina state university solicitation.",
+      "applies": false,
+      "page": 8
+    },
+    {
+      "rule": "FHWA BABA 55% / Federal PLA >=$35M",
+      "note": "Not Triggered: State-funded $1.5M–$2M university parking/roadway project; well below the $35M federal PLA threshold and not FHWA-funded.",
+      "applies": false,
+      "page": 1
+    }
+  ],
+  "id": "fmarion-sc-project-manual-2024",
+  "filename": "fmarion-sc-project-manual-2024.pdf",
+  "totalPages": 216,
+  "extractionMeta": {
+    "method": "hybrid_pypdf_textract",
+    "ocrPages": 13,
+    "pagesAnalyzed": 216,
+    "modelId": "us.amazon.nova-pro-v1:0",
+    "inputTokens": 102428,
+    "outputTokens": 4059,
+    "estimatedAwsCostUsd": 0.0964,
+    "textractCostUsd": 0.0015,
+    "bedrockCostUsd": 0.0949,
+    "verifiedCitations": 25,
+    "totalCitationsChecked": 30,
+    "fileSizeMb": 11.71,
+    "requirementsRerun": {
+      "modelId": "us.amazon.nova-pro-v1:0",
+      "inputTokens": 201329,
+      "outputTokens": 11721
+    },
+    "pagesRead": 216,
+    "unreadablePages": [],
+    "blankPages": [],
+    "pagesSentToAi": 216,
+    "aiChunks": 7,
+    "insightsRerun": {
+      "modelId": "us.amazon.nova-pro-v1:0",
+      "inputTokens": 334856,
+      "outputTokens": 8705
+    }
+  },
+  "estimatedValueLowUsd": 1500000,
+  "estimatedValueHighUsd": 2000000,
+  "estimatedValuePage": 4,
+  "estimatedValueQuote": "CONSTRUCTION COST RANGE: $1,500,000 to $2,000,000"
+}

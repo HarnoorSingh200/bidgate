@@ -1,0 +1,722 @@
+{
+  "title": "Soos Creek Hatchery Water Supply Treatment",
+  "ownerAgency": "Washington Department of Fish and Wildlife",
+  "state": "WA",
+  "cityOrCounty": "King County",
+  "solicitationNumber": "KG:H7:2021-2",
+  "primarySector": "Water & Utilities",
+  "secondarySectors": [
+    "Electrical & MEP",
+    "Civil & Highway"
+  ],
+  "projectSummaryPlainEnglish": "Construct raceway supply replacement, D-Box 2 expansion, modify existing fine settling pond, expand reuse system, and fish release modifications at the Department's Soos Creek Hatchery.",
+  "estimatedValueUsd": 2500000,
+  "estimatedValueDisplay": "$2,500,000",
+  "keyDates": {
+    "bidDueDate": {
+      "value": "April 21, 2022",
+      "status": "found",
+      "page": 5,
+      "section": "00030",
+      "quote": "Sealed bids for the following Public Works Project will be received until 2:00 p.m. on April 21, 2022",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "preBidMeeting": {
+      "value": "Not scheduled",
+      "isMandatory": false,
+      "status": "found",
+      "page": 5,
+      "section": "00030",
+      "quote": "No pre-bid walkthrough is scheduled, Contractors are strongly encouraged to independently visit the site.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "rfiCutoffDate": {
+      "value": "April 14, 2022",
+      "status": "found",
+      "page": 10,
+      "section": "00180",
+      "quote": "The Owner will NOT answer questions received after 2:00 p.m. on April 14, 2022.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "completionDuration": {
+      "value": "August 31, 2022 to October 14, 2022",
+      "daysType": "calendar",
+      "status": "found",
+      "page": 14,
+      "section": "00300",
+      "quote": "Substantial Completion for Bid Items 1, 3, 4, and 5 shall be achieved by August 31, 2022. Substantial Completion for Bid Item 2 shall be September 30, 2022. Final Completion shall be achieved by October 14, 2022.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    }
+  },
+  "structuredRequirements": {
+    "bidBondPct": {
+      "value": 5,
+      "display": "5%",
+      "condition": null,
+      "status": "found",
+      "page": 7,
+      "section": "00100",
+      "quote": "Bid bonds payable to the Treasurer of the State of Washington in an amount equal to at least five-percent of the bid",
+      "plainEnglish": "Bid bond required at 5% of bid amount.",
+      "quoteMatch": "close",
+      "verifiedInText": false,
+      "valueInQuote": true
+    },
+    "performancePaymentBondPct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "generalLiabilityMinUsd": {
+      "value": 1000000,
+      "display": "$1,000,000",
+      "condition": "for contracts $100,000 to $5,000,000",
+      "status": "found",
+      "page": 36,
+      "section": null,
+      "quote": "Each Occurrence $1,000,000.00",
+      "plainEnglish": "General liability each occurrence limit of $1,000,000 for contracts $100,000 to $5,000,000.",
+      "verifiedInText": true,
+      "quoteMatch": "exact",
+      "valueInQuote": true,
+      "contractSizeLevel": true,
+      "alternatives": [
+        {
+          "value": 1000000,
+          "display": "$1,000,000",
+          "page": 36,
+          "quote": "Each Occurrence $1,000,000.00",
+          "condition": "for contracts under $100,000",
+          "fromContractSizeLevel": true
+        },
+        {
+          "value": 2000000,
+          "display": "$2,000,000",
+          "page": 36,
+          "quote": "Each Occurrence $2,000,000.00",
+          "condition": "for contracts over $5,000,000",
+          "fromContractSizeLevel": true
+        }
+      ]
+    },
+    "generalLiabilityAggregateUsd": {
+      "value": 2000000,
+      "display": "$2,000,000",
+      "condition": "for contracts $100,000 to $5,000,000",
+      "status": "found",
+      "page": 36,
+      "section": null,
+      "quote": "General Aggregate and Products – Commercial Operations Limit of not less than $2,000,000.00",
+      "plainEnglish": "General liability general aggregate limit of $2,000,000 for contracts $100,000 to $5,000,000.",
+      "verifiedInText": true,
+      "quoteMatch": "exact",
+      "valueInQuote": true,
+      "contractSizeLevel": true,
+      "alternatives": [
+        {
+          "value": 1000000,
+          "display": "$1,000,000",
+          "page": 36,
+          "quote": "General Aggregate Limits $1,000,000.00 (other than products – commercial operations)",
+          "condition": "for contracts under $100,000",
+          "fromContractSizeLevel": true
+        },
+        {
+          "value": 4000000,
+          "display": "$4,000,000",
+          "page": 36,
+          "quote": "General Aggregate Limits $4,000,000.00 (other than products – commercial operations)",
+          "condition": "for contracts over $5,000,000",
+          "fromContractSizeLevel": true
+        }
+      ]
+    },
+    "umbrellaMinUsd": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "liquidatedDamagesPerDayUsd": {
+      "value": 3025,
+      "display": "$3,025",
+      "condition": null,
+      "status": "found",
+      "page": 15,
+      "section": "00300",
+      "quote": "The undersigned agrees to pay the Owner as liquidated damages the sum of $3,025 for each consecutive calendar day that is in default after the Contract Time.",
+      "plainEnglish": "Liquidated damages of $3,025 per day for delays beyond contract time.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "prevailingWageRequired": {
+      "value": true,
+      "wageLaw": "RCW 39.04.180",
+      "wageScheduleAttached": null,
+      "status": "found",
+      "page": 7,
+      "section": "00100",
+      "quote": "payment of prevailing wage rates",
+      "plainEnglish": "Prevailing wage rates required as per RCW 39.04.180.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "plaRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "dbeMbeGoalPct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "buyAmericaBabaRequired": {
+      "value": null,
+      "display": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "selfPerformMinPct": {
+      "value": null,
+      "display": null,
+      "condition": null,
+      "status": "not_found",
+      "page": null,
+      "section": null,
+      "quote": null,
+      "plainEnglish": "Not found in the analyzed pages — verify manually.",
+      "verifiedInText": null,
+      "quoteMatch": null
+    },
+    "retainagePct": {
+      "value": 5,
+      "display": "5%",
+      "condition": null,
+      "status": "found",
+      "page": 65,
+      "section": "00706.04B",
+      "quote": "Owner shall retain 5 percent of the amount of each progress payment until 30 days after Final Acceptance and receipt of all documents required by law or the Contract Documents.",
+      "plainEnglish": "5% retainage is required on each progress payment.",
+      "quoteMatch": "close",
+      "verifiedInText": false,
+      "valueInQuote": true,
+      "alternatives": [
+        {
+          "value": 10,
+          "display": "10%",
+          "page": 37,
+          "quote": "Owner will not require performance and payments bonds; if Contractor agrees Owner may, in lieu of the bond, retain 10 percent of the Contract Sum.",
+          "condition": "for contracts $150,000 or less"
+        }
+      ]
+    },
+    "bidValidityDays": {
+      "value": 45,
+      "display": "45 days",
+      "condition": null,
+      "status": "found",
+      "page": 9,
+      "section": "00100",
+      "quote": "All bids may be held 45 calendar days from bid opening date.",
+      "plainEnglish": "Bids are valid for 45 days from bid opening date.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
+    },
+    "licenseRequired": {
+      "value": "certificate of registration in compliance with Chapter 18.27 RCW",
+      "status": "found",
+      "page": 8,
+      "section": "00100",
+      "quote": "At time of bid submittal, have a certificate of registration in compliance with Chapter 18.27 RCW",
+      "plainEnglish": "Certificate of registration in compliance with Chapter 18.27 RCW required.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    "submissionChannel": {
+      "value": "Hand delivery, Courier service, Third party (i.e. Federal Express, United Parcel Service) for overnight delivery",
+      "status": "found",
+      "page": 8,
+      "section": "00100",
+      "quote": "Hand delivery; Courier service; Allow sufficient amount of time; Third party (i.e. Federal Express, United Parcel Service) for overnight delivery",
+      "plainEnglish": "Submission channels include hand delivery, courier service, or third-party overnight delivery.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    }
+  },
+  "commercialRisks": [
+    {
+      "id": "risk-1",
+      "category": "Liquidated Damages",
+      "title": "Liquidated Damages for Delay",
+      "severity": "high",
+      "plainEnglish": "Contractor must pay $3,025 per day for delays beyond contract time.",
+      "actionHint": "Include buffer time in schedule.",
+      "page": 15,
+      "section": "00330",
+      "quote": "The undersigned agrees to pay the Owner as liquidated damages the sum of $3,025 for each consecutive calendar day that is in default after the Contract Time.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-2",
+      "category": "Insurance",
+      "title": "Insurance Requirements",
+      "severity": "high",
+      "plainEnglish": "Contractor must maintain specific insurance coverages during and after project completion.",
+      "actionHint": "Review insurance policy details and ensure compliance.",
+      "page": 35,
+      "section": "00702.01",
+      "quote": "Prior to commencement of the Work, Contractor shall obtain all the insurance required by the Contract Documents and provide evidence satisfactory to Owner that such insurance has been procured.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-3",
+      "category": "Indemnity",
+      "title": "Indemnification Requirement",
+      "severity": "high",
+      "plainEnglish": "Contractor must indemnify the owner against certain claims and damages.",
+      "actionHint": "Review indemnity clause and ensure adequate insurance coverage.",
+      "page": 45,
+      "section": "00705.22",
+      "quote": "Contractor agrees to defend and indemnify Owner pursuant to the indemnity provisions in SECTION 00705.22 from any violations of copyright or other intellectual property rights arising out of Owner's use of the shop drawings hereunder, or to secure for Owner, at Contractor's own cost, licenses in conformity with this section.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-4",
+      "category": "Indemnity",
+      "title": "Patent Infringement Indemnity",
+      "severity": "high",
+      "plainEnglish": "Contractor must defend, indemnify, and hold Owner harmless from costs, expenses, and liabilities arising from patent infringement.",
+      "actionHint": "Review patent usage and notify Owner promptly of potential infringements.",
+      "page": 47,
+      "section": "00705.03",
+      "quote": "Contractor shall defend, indemnify, and hold Owner harmless from any costs, expenses, and liabilities arising out of the infringement by Contractor of any patent, copyright, or other intellectual property right used in the Work.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    },
+    {
+      "id": "risk-5",
+      "category": "Prevailing Wage",
+      "title": "Non-Compliance with Wage Rates",
+      "severity": "high",
+      "plainEnglish": "Failure to pay prevailing wages can result in contract termination and legal penalties.",
+      "actionHint": "Ensure all workers are paid the correct prevailing wage rates.",
+      "page": 47,
+      "section": "00705.04",
+      "quote": "Contractor shall pay the prevailing rate of wages to all workers, laborers, or mechanics employed in the performance of any part of the Work in accordance with RCW 39.12.",
+      "verifiedInText": false,
+      "quoteMatch": "close"
+    },
+    {
+      "id": "risk-6",
+      "category": "Payment & Retainage",
+      "title": "Payment Withheld for Non-Compliance",
+      "severity": "high",
+      "plainEnglish": "Owner may withhold payments if certified payrolls are not submitted within 10 days.",
+      "actionHint": "Ensure timely submission of certified payrolls.",
+      "page": 59,
+      "section": "00705.23",
+      "quote": "If these payrolls are not supplied within 10 calendar days of the end of the proceeding weekly payroll period for federally funded projects, or within 10 calendar days from the date of the written request on projects with only Contracting Agency funds, any or all payments may be withheld until compliance is achieved.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-7",
+      "category": "Indemnity",
+      "title": "Failure to Indemnify",
+      "severity": "high",
+      "plainEnglish": "Failure to indemnify the owner can result in financial liability for damages.",
+      "actionHint": "Review and ensure compliance with indemnity clauses in the contract.",
+      "page": 59,
+      "section": "00705.22",
+      "quote": "Contractor shall defend, indemnify, and hold Owner and A/E harmless from and against all claims, demands, losses, damages, or costs.",
+      "verifiedInText": false,
+      "quoteMatch": "close"
+    },
+    {
+      "id": "risk-8",
+      "category": "Participation Goals",
+      "title": "Apprentice Participation Requirement",
+      "severity": "high",
+      "plainEnglish": "Failure to meet mandatory 15% apprentice participation may result in contract breach.",
+      "actionHint": "Ensure compliance with apprentice participation requirements.",
+      "page": 61,
+      "section": "00705.24",
+      "quote": "Any substantive violation of the mandatory requirements of this part of the contract may be a material breach of the contract by the Contractor.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-9",
+      "category": "Payment & Retainage",
+      "title": "Payments Withheld for Non-Conformance",
+      "severity": "high",
+      "plainEnglish": "Owner may withhold payments for work not in accordance with Contract Documents.",
+      "actionHint": "Ensure all work conforms to Contract Documents to avoid payment withholding.",
+      "page": 66,
+      "section": "00706.05",
+      "quote": "Owner may withhold or, on account of subsequently discovered evidence, nullify the whole or part of any payment to such extent as may be necessary to protect Owner from loss or damage for reasons including but not limited to: Work not in accordance with the Contract Documents.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    },
+    {
+      "id": "risk-10",
+      "category": "Supply Chain / BABA",
+      "title": "Subcontractor Identification Requirement",
+      "severity": "high",
+      "plainEnglish": "Failure to submit required subcontractor names renders bid non-responsive and void.",
+      "actionHint": "Ensure subcontractor names are included in the bid.",
+      "page": 84,
+      "section": "00710.10",
+      "quote": "Failure of the Prime Contractor to submit, as part of the bid names of such sub-contractors or itself to perform such work, or naming two (2) or more subcontractors to perform such work shall render the Contract bidder’s bid as non-responsive and therefore void, in accordance with RCW 39.30.060.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-11",
+      "category": "Payment & Retainage",
+      "title": "Concrete Non-Conformance",
+      "severity": "high",
+      "plainEnglish": "Concrete not meeting specified strength must be removed and replaced at contractor's expense.",
+      "actionHint": "Ensure concrete meets all specified requirements.",
+      "page": 229,
+      "section": "1.06",
+      "quote": "Concrete not conforming to the Specifications... shall be replaced by the Contractor with acceptable concrete at no additional cost to the State.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    },
+    {
+      "id": "risk-12",
+      "category": "Payment & Retainage",
+      "title": "Payment and Retainage Options",
+      "severity": "medium",
+      "plainEnglish": "Contractor can choose between providing a performance bond or having 10% retainage.",
+      "actionHint": "Decide on payment and retainage option before bid submission.",
+      "page": 25,
+      "section": "00620",
+      "quote": "Pursuant to RCW 39.08.010 you are permitted to exercise your option, IN WRITING, on whether to provide a performance bond, or in lieu of bond to have retention increased to 10 percent.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-13",
+      "category": "Supply Chain / BABA",
+      "title": "Antitrust Assignment Risk",
+      "severity": "medium",
+      "plainEnglish": "Contractor assigns antitrust claims to Owner, except for post-contract sum violations.",
+      "actionHint": "Review subcontracts for similar clauses.",
+      "page": 84,
+      "section": "00710.09",
+      "quote": "Contractor hereby assigns to Owner any and all claims for such overcharges as to goods, materials, and equipment purchased in connection with the Work performed in accordance with the Contract Documents, except as to overcharges that result from antitrust violations commencing after the Contract Sum is established and that are not passed on to Owner under a Change Order.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-14",
+      "category": "Payment & Retainage",
+      "title": "Payment Withheld for Documentation",
+      "severity": "medium",
+      "plainEnglish": "Final payment withheld until Owner approves required documentation.",
+      "actionHint": "Ensure timely submission of required documentation.",
+      "page": 90,
+      "section": "01012",
+      "quote": "Include a line item identified as 'Submittal of Signed Permits, Project Record, and Operation and Maintenance Manuals’ with an assigned value of $1,000. This amount will be withheld from the final payment until Project Engineer has received and approved the above-mentioned document(s).",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    },
+    {
+      "id": "risk-15",
+      "category": "Supply Chain / BABA",
+      "title": "Anchor Bolts and Expansion Anchors",
+      "severity": "medium",
+      "plainEnglish": "Anchor bolts embedded in concrete and subjected to intermittent or continuous submergence during hatchery operations shall be stainless steel.",
+      "actionHint": "Ensure stainless steel anchor bolts are used where required.",
+      "page": 279,
+      "section": "2.03",
+      "quote": "Anchor bolts embedded in concrete and subjected to intermittent or continuous submergence during hatchery operations shall be stainless steel.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-16",
+      "category": "Supply Chain / BABA",
+      "title": "VOC Compliance Risk",
+      "severity": "medium",
+      "plainEnglish": "Failure to comply with VOC limits may result in rejection of coating materials.",
+      "actionHint": "Verify VOC compliance of proposed materials.",
+      "page": 316,
+      "section": "2.01",
+      "quote": "Materials shall comply with Volatile Organic Compound (VOC) limits applicable at the site.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-17",
+      "category": "Schedule & Phasing",
+      "title": "Testing and Inspection",
+      "severity": "medium",
+      "plainEnglish": "The contractor must schedule, obtain, and pay for all fees and services required to test the mechanical systems. Any damage resulting from these tests must be repaired at the contractor's expense.",
+      "actionHint": "Plan for testing costs and potential repairs.",
+      "page": 361,
+      "section": "1.07",
+      "quote": "Contractor shall schedule, obtain, and pay for all fees and/or services required to test the mechanical systems.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "risk-18",
+      "category": "Schedule & Phasing",
+      "title": "Motors",
+      "severity": "medium",
+      "plainEnglish": "Motors must be installed and tested before final acceptance, impacting schedule and phasing.",
+      "actionHint": "Plan for motor installation and testing.",
+      "page": 440,
+      "section": "3.01",
+      "quote": "The contractor is still required to perform field testing of the pumps.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    }
+  ],
+  "complianceChecklist": [
+    {
+      "id": "chk-1",
+      "item": "Submit Bid Bond for bids over $35,000",
+      "category": "Bid Form",
+      "mandatory": true,
+      "plainEnglish": "Bids over $35,000 require a Bid Bond or equivalent.",
+      "page": 7,
+      "section": "00120",
+      "quote": "Bids greater than $35,000 shall be accompanied by a certified check, cashier’s check, or bid bond payable to the Treasurer of the State of Washington in an amount equal to at least five-percent of the bid as evidence of good faith and as a guarantee that, if awarded the Contract, the bidder will execute the Contract and give separate bond as required, see Section 00702.06.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-2",
+      "item": "Submit complete Bid Form",
+      "category": "Bid Form",
+      "mandatory": true,
+      "plainEnglish": "Failure to submit all pages of the Bid Form will result in bid rejection.",
+      "page": 18,
+      "section": "00300",
+      "quote": "FAILURE TO SUBMIT ALL PAGES OF BID FORM SHALL BE SUFFICIENT CAUSE TO REJECT THE BID.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "item": "Acknowledge every addendum with your bid",
+      "category": "Bid Form",
+      "mandatory": true,
+      "plainEnglish": "An addendum is a change issued before bid day; a bid that does not acknowledge it can be rejected.",
+      "page": 18,
+      "section": null,
+      "quote": "I certify by signing the current Bid Form that all Addendum/Addenda, Contract Execution and \nDeclarations have been acknowledged.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "id": "chk-3"
+    },
+    {
+      "id": "chk-4",
+      "item": "Submit completed Qualification Questionnaire",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Failure to submit the completed form may result in bid rejection.",
+      "page": 19,
+      "section": "00420",
+      "quote": "Failure to submit the completed form may be sufficient cause to reject the bid.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-5",
+      "item": "Contractor Registration",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Contractor must be registered or licensed as required by Washington state laws.",
+      "page": 83,
+      "section": "00710.05",
+      "quote": "Pursuant to RCW 39.06, Contractor shall be registered or licensed as required by the laws of the State of Washington, including but not limited to RCW 18.27.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
+    },
+    {
+      "id": "chk-6",
+      "item": "Submit Subcontractor Names",
+      "category": "Eligibility",
+      "mandatory": true,
+      "plainEnglish": "Bidder must submit names of subcontractors for HVAC, Plumbing, and Electrical work.",
+      "page": 84,
+      "section": "00710.10",
+      "quote": "The bidder must as part of the bid, submit the names of the subcontractors with whom the bidder, if awarded the contract, will subcontract for performance of the work.",
+      "quoteMatch": "close",
+      "verifiedInText": false
+    }
+  ],
+  "preBidRfis": [
+    {
+      "id": "rfi-1",
+      "subject": "Erosion and Sediment Control Plan (ESCP) Requirements",
+      "issueFound": "The ESCP requirements are comprehensive and may require specialized knowledge and resources to implement effectively.",
+      "draftQuestion": "Please clarify the specific requirements for the Erosion and Sediment Control Plan (ESCP), including any specialized knowledge or resources needed, as outlined in Section 02260.",
+      "costOrRiskImpact": "Understanding the ESCP requirements will help in accurately estimating the costs and potential risks associated with this aspect of the project.",
+      "topics": [
+        "other"
+      ],
+      "pages": [
+        144,
+        145,
+        146
+      ],
+      "quote": "The Contractor shall prepare and submit the SWPPP and ESCP for the project and obtain the Owner’s approval prior to the beginning of any on-site construction activity.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "source": "ambiguity"
+    },
+    {
+      "id": "rfi-2",
+      "subject": "Joint Deflection Tolerance",
+      "issueFound": "The document states 'Deflection at the joint shall not exceed 1.5 degrees' but also mentions 'No deflection of the joint shall be allowed for joints that are over-belled or not belled to the stop mark.' This creates a contradiction regarding allowable joint deflection.",
+      "draftQuestion": "Please clarify the allowable deflection for joints that are over-belled or not belled to the stop mark, as the document states 'No deflection of the joint shall be allowed' but also sets a maximum deflection of 1.5 degrees for other joints. (Page 192)",
+      "costOrRiskImpact": "Clarifying the allowable deflection for all joint types will help in accurately estimating labor and material costs for joint installation and ensure compliance with specifications.",
+      "topics": [
+        "other"
+      ],
+      "pages": [
+        192
+      ],
+      "quote": "Deflection at the joint shall not exceed 1.5 degrees or the maximum deflection recommended by the manufacturer. No deflection of the joint shall be allowed for joints that are over-belled or not belled to the stop mark.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "source": "ambiguity"
+    },
+    {
+      "id": "rfi-3",
+      "subject": "Clarification on Anchor Bolts",
+      "issueFound": "The specification mentions both stainless steel and carbon steel anchor bolts, but does not clearly indicate when each type should be used.",
+      "draftQuestion": "Please clarify the conditions under which stainless steel versus carbon steel anchor bolts should be used, as per the requirements on page 279.",
+      "costOrRiskImpact": "Understanding the specific conditions for using each type of anchor bolt will help in accurate material selection and cost estimation.",
+      "topics": [
+        "other"
+      ],
+      "pages": [
+        279
+      ],
+      "quote": "Anchor bolts embedded in concrete and subjected to intermittent or continuous submergence during hatchery operations shall be stainless steel.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "source": "ambiguity"
+    },
+    {
+      "id": "rfi-4",
+      "subject": "Shoreline Substantial Development Permit Extension",
+      "issueFound": "The permit expiration date is ambiguous.",
+      "draftQuestion": "Please confirm the expiration date of the Shoreline Substantial Development Permit (SSDP) SHOR14-0010, as it appears to be September 21, 2022, but an extension to September 21, 2023, is mentioned.",
+      "costOrRiskImpact": "Clarification is needed to ensure compliance with permit timelines and avoid potential delays or legal issues.",
+      "topics": [
+        "other"
+      ],
+      "pages": [
+        109
+      ],
+      "quote": "SHOR14-0010 will expire on September 21, 2022. A single one-year extension is hereby granted for SHOR14-0010 with an expiration date of September 21, 2023.",
+      "quoteMatch": "close",
+      "verifiedInText": false,
+      "source": "ambiguity"
+    }
+  ],
+  "regulatory2026Alerts": [
+    {
+      "rule": "USDOT DBE 2026 Rule",
+      "note": "Not Triggered: Washington State WDFW fish hatchery project uses state OMWBE participation goals, which remain separate from federal USDOT highway DBE suspension.",
+      "applies": false,
+      "page": 2
+    },
+    {
+      "rule": "Davis-Bacon 2026 Vacatur",
+      "note": "Not Triggered: Governed by Washington State Prevailing Wage (RCW 39.12 / WA L&I). Verify via RFI if any federal pass-through grant triggers dual Davis-Bacon rates.",
+      "applies": false,
+      "page": 47
+    },
+    {
+      "rule": "FHWA BABA 55% / Federal PLA >=$35M",
+      "note": "Not Triggered: $2.5M state fish hatchery upgrade is well below the $35M federal PLA cap and is not an FHWA highway contract.",
+      "applies": false,
+      "page": 1
+    }
+  ],
+  "id": "wa-omwbe-soos-creek-specs",
+  "filename": "wa-omwbe-soos-creek-specs.pdf",
+  "totalPages": 512,
+  "extractionMeta": {
+    "method": "hybrid_pypdf_textract",
+    "ocrPages": 6,
+    "pagesAnalyzed": 512,
+    "modelId": "us.amazon.nova-pro-v1:0",
+    "inputTokens": 92240,
+    "outputTokens": 4287,
+    "estimatedAwsCostUsd": 0.089,
+    "textractCostUsd": 0.0015,
+    "bedrockCostUsd": 0.0875,
+    "verifiedCitations": 30,
+    "totalCitationsChecked": 41,
+    "fileSizeMb": 6.91,
+    "requirementsRerun": {
+      "modelId": "us.amazon.nova-pro-v1:0",
+      "inputTokens": 353412,
+      "outputTokens": 17736
+    },
+    "pagesRead": 512,
+    "unreadablePages": [],
+    "blankPages": [],
+    "pagesSentToAi": 512,
+    "aiChunks": 12,
+    "insightsRerun": {
+      "modelId": "us.amazon.nova-pro-v1:0",
+      "inputTokens": 654436,
+      "outputTokens": 17395
+    }
+  },
+  "estimatedValueLowUsd": 2500000,
+  "estimatedValueHighUsd": 2500000,
+  "estimatedValuePage": 5,
+  "estimatedValueQuote": "Engineer’s Estimate: $2,500,000"
+}

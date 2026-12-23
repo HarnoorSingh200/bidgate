@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* BidGate "Hi-Vis" brand. One light look across the site and the app. */
+@theme inline {
+  --font-sans: var(--hv-sans), system-ui, sans-serif;
+  --font-display: var(--hv-display), var(--hv-sans), system-ui, sans-serif;
+  --font-mono: var(--hv-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+
+  --yellow: #ffd60a;
+  --yellow-soft: #fff4b8;
+  --asphalt: #17181a;
+  --asphalt-2: #24262a;
+  --paper: #f6f5f0;
+  --white: #ffffff;
+  --line: #dcdad2;
+  --mute: #5e6166;
+  --ink-2: #3f4246;
+
+  /* Status colours always travel with an icon and a word, never alone. */
+  --go: #1c9a5c;
+  --go-soft: #e3f4ea;
+  --warn: #e08a00;
+  --warn-ink: #8a5300;
+  --warn-soft: #fff1d6;
+  --fail: #d93425;
+  --fail-soft: #fde6e3;
+  --unknown: #8a8e94;
+  --unknown-soft: #eeeeec;
+
+  --stripes: repeating-linear-gradient(-45deg, var(--asphalt) 0 22px, var(--yellow) 22px 44px);
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--asphalt);
+  font-family: var(--hv-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(button, a, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--asphalt);
+  outline-offset: 2px;
+}
+
+dialog:modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+  max-height: 94vh;
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgba(23, 24, 26, 0.72);
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
