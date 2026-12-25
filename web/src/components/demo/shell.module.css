@@ -262,3 +262,6 @@
   color: var(--mute);
   min-height: 1.5em;
 }
+.readingStop {
+  margin-top: 20px;
+}

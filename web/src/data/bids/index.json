@@ -30,7 +30,7 @@
       "estimatedAwsCostUsd": 0.0964,
       "textractCostUsd": 0.0015,
       "bedrockCostUsd": 0.0949,
-      "verifiedCitations": 25,
+      "verifiedCitations": 28,
       "totalCitationsChecked": 30,
       "fileSizeMb": 11.71,
       "requirementsRerun": {
@@ -88,7 +88,7 @@
       "estimatedAwsCostUsd": 0.1531,
       "textractCostUsd": 0.075,
       "bedrockCostUsd": 0.0781,
-      "verifiedCitations": 31,
+      "verifiedCitations": 43,
       "totalCitationsChecked": 47,
       "fileSizeMb": 10.61,
       "pagesRead": 170,
@@ -147,7 +147,7 @@
       "estimatedAwsCostUsd": 0.0781,
       "textractCostUsd": 0.0,
       "bedrockCostUsd": 0.0781,
-      "verifiedCitations": 29,
+      "verifiedCitations": 30,
       "totalCitationsChecked": 30,
       "fileSizeMb": 11.21,
       "requirementsRerun": {
@@ -205,7 +205,7 @@
       "estimatedAwsCostUsd": 0.1317,
       "textractCostUsd": 0.075,
       "bedrockCostUsd": 0.0567,
-      "verifiedCitations": 28,
+      "verifiedCitations": 36,
       "totalCitationsChecked": 36,
       "fileSizeMb": 7.04,
       "pagesRead": 150,
@@ -266,7 +266,7 @@
       "estimatedAwsCostUsd": 0.089,
       "textractCostUsd": 0.0015,
       "bedrockCostUsd": 0.0875,
-      "verifiedCitations": 30,
+      "verifiedCitations": 39,
       "totalCitationsChecked": 41,
       "fileSizeMb": 6.91,
       "requirementsRerun": {
@@ -326,7 +326,7 @@
       "estimatedAwsCostUsd": 0.0825,
       "textractCostUsd": 0.0015,
       "bedrockCostUsd": 0.081,
-      "verifiedCitations": 35,
+      "verifiedCitations": 39,
       "totalCitationsChecked": 40,
       "fileSizeMb": 7.17,
       "requirementsRerun": {

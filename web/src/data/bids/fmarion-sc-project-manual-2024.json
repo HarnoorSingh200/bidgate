@@ -100,10 +100,10 @@
       "status": "found",
       "page": 36,
       "section": "Exhibit A",
-      "quote": "Commercial General Liability insurance for the Project written on an occurrence form with policy limits of not less than $1,000,000 general aggregate",
+      "quote": "policy limits of not less than $1,000,000 each occurrence, $1,000,000 general aggregate",
       "plainEnglish": "General liability insurance required with a general aggregate limit of $1,000,000.",
-      "quoteMatch": "close",
-      "verifiedInText": false,
+      "quoteMatch": "exact",
+      "verifiedInText": true,
       "valueInQuote": true
     },
     "umbrellaMinUsd": {
@@ -211,8 +211,8 @@
       "section": "SE-330, LUMP SUM BID FORM",
       "quote": "Bidder agrees that this Bid, including all Bid Alternates, if any, may not be revoked or withdrawn after the opening of bids, and shall remain open for acceptance for a period of 60 Days following the Bid Date.",
       "plainEnglish": "Bid validity period is 60 days.",
-      "quoteMatch": "close",
-      "verifiedInText": false,
+      "quoteMatch": "exact",
+      "verifiedInText": true,
       "valueInQuote": true
     },
     "licenseRequired": {
@@ -324,8 +324,8 @@
       "page": 102,
       "section": "Special Provisions",
       "quote": "The Contractor shall indemnify and hold harmless the Owner or the Engineer acting in behalf of the Owner from all suits and actions that may be brought against it by reason of any injury, or alleged injury, to the person or property of another resulting from negligence or carelessness in the execution of the work.",
-      "verifiedInText": false,
-      "quoteMatch": "close"
+      "verifiedInText": true,
+      "quoteMatch": "exact"
     },
     {
       "id": "risk-8",
@@ -503,7 +503,7 @@
     "estimatedAwsCostUsd": 0.0964,
     "textractCostUsd": 0.0015,
     "bedrockCostUsd": 0.0949,
-    "verifiedCitations": 25,
+    "verifiedCitations": 28,
     "totalCitationsChecked": 30,
     "fileSizeMb": 11.71,
     "requirementsRerun": {

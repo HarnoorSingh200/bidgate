@@ -12,6 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import pypdf  # noqa: E402
+
 import extract_bids as eb  # noqa: E402
 import render_highlighted_page as rh  # noqa: E402
 
@@ -358,10 +360,10 @@ def test_extract_pages_hybrid_fake_textract():
     texts = ["p1 " + "a" * 400, "", "", "", "p5 pypdf text that is longer than the short OCR " + "q" * 100, "p6 " + "b" * 400, ""]
     with tempfile.TemporaryDirectory() as tmp:
         cache = Path(tmp) / "cache"
-        saved = (eb.CACHE_DIR, eb.PAGE_BOXES_DIR, eb.pypdf.PdfReader, eb.render_page_bytes)
+        saved = (eb.CACHE_DIR, eb.PAGE_BOXES_DIR, pypdf.PdfReader, eb.render_page_bytes)
         eb.CACHE_DIR = cache
         eb.PAGE_BOXES_DIR = cache / "page-boxes"
-        eb.pypdf.PdfReader = make_fake_reader(texts)
+        pypdf.PdfReader = make_fake_reader(texts)
         eb.render_page_bytes = lambda pdf, idx, scale=1.5: f"page-{idx + 1}".encode()
         try:
             tx = FakeTextract()
@@ -400,7 +402,7 @@ def test_extract_pages_hybrid_fake_textract():
             eb.extract_pages_hybrid(Path("fake-bid.pdf"), "fake-bid", tx3, use_cache=False)
             assert sorted(tx3.calls) == [2, 3, 4, 5, 7]
         finally:
-            eb.CACHE_DIR, eb.PAGE_BOXES_DIR, eb.pypdf.PdfReader, eb.render_page_bytes = saved
+            eb.CACHE_DIR, eb.PAGE_BOXES_DIR, pypdf.PdfReader, eb.render_page_bytes = saved
 
 
 def test_slug_matches_highlighter():

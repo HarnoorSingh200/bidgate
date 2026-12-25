@@ -131,8 +131,8 @@ export const STATS = {
   bids: 6,
   pages: 1579,
   // Quotes that match their page word for word, of all quotes, measured by
-  // `python pipeline/extract_bids.py --reverify` on 23 Dec 2026. Update after each re-run.
-  citations: 178,
+  // `python pipeline/extract_bids.py --reverify` on 25 Dec 2026. Update after each re-run.
+  citations: 215,
   citationsChecked: 224,
 };
 
@@ -143,7 +143,7 @@ export const STEPS = [
   },
   {
     title: "Pick a bid package",
-    body: "Choose one of six real public bids, 150 to 512 pages, scanned ones included. BidGate has read the text on every page and noted where each requirement came from.",
+    body: "Choose one of six real public bids, 150 to 512 pages, or bring your own PDF. BidGate reads the text on the pages and notes where each requirement came from.",
   },
   {
     title: "Get GO, CONDITIONAL or NO-GO",
@@ -154,7 +154,7 @@ export const STEPS = [
 export const FAQ = [
   {
     q: "Can I check my own bid package?",
-    a: "Not yet. The demo runs on six real public bids we've already read. Join the waitlist and we'll email you when you can add your own.",
+    a: "Yes, in the demo. Add a construction bid package as a PDF of up to 25 MB and 250 pages, with up to 60 of them scanned, and you get the verdict, the requirements and the page behind each one. It checks requirements and dates, not risky contract terms. Any other kind of document is turned away. It's free for now, so there's a daily limit.",
   },
   {
     q: "What does it cost?",
@@ -178,6 +178,10 @@ export const FAQ = [
   },
   {
     q: "Do you keep the company details I type into the demo?",
-    a: "No. They stay in your browser tab and are gone when you refresh. If you download a report, they're sent to our server to make the PDF, then deleted.",
+    a: "No. They stay in your browser tab and are gone when you refresh. If you download a report, your browser makes the PDF, so they aren't sent to us.",
+  },
+  {
+    q: "What happens to a PDF I add?",
+    a: "The file stays on your device. Its text, and pictures of any scanned pages, go to our AWS account so the AI can read them. We don't save them, but Amazon Textract, which reads the scanned pages, may keep some to improve its service. We keep the result for about a day so your page can load it, then it's deleted. Don't add confidential files.",
   },
 ];

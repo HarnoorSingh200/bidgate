@@ -33,15 +33,30 @@ function clamp(val: number, min = 0, max = 100): number {
   return Math.max(min, Math.min(max, Math.round(val)));
 }
 
+/** A clean GO needs at least this many of the 14 checks to be stated in the bid. */
+export const MIN_STATED_FOR_GO = 9;
+
+export interface EvaluateOptions {
+  /** The bidder's own price, used when the bid gives no job value. */
+  expectedPriceUsd?: number | null;
+  /** How a company that does both is bidding this job. */
+  bidAs?: "GC" | "Subcontractor";
+}
+
 export function evaluateBidForCompany(
   profile: CompanyProfile,
-  bid: ExtractedBid
+  bid: ExtractedBid,
+  options: EvaluateOptions = {}
 ): EvaluationResult {
   const rawReq = bid.structuredRequirements;
   const req = Object.fromEntries(
     Object.entries(rawReq).map(([k, v]) => [k, asScored(v as AnyField)])
   ) as typeof rawReq;
-  const isSub = profile.role === "Subcontractor";
+  const role = profile.role === "Both" ? (options.bidAs ?? "GC") : profile.role;
+  const isSub = role === "Subcontractor";
+  // The bid's own figure wins. The bidder's price only fills the gap.
+  const ownPrice = !bid.estimatedValueUsd && options.expectedPriceUsd ? options.expectedPriceUsd : null;
+  const jobValueUsd = bid.estimatedValueUsd || ownPrice;
   const cleanCompanyName = profile.name.replace(/\.+$/, "");
   const rows: ComparisonRow[] = [];
   const pros: string[] = [];
@@ -58,25 +73,37 @@ export function evaluateBidForCompany(
   // GATE 1 — HARD KNOCKOUTS (Pass / Fail / Verify)
   // =========================================================================
 
-  // 1. State Licensing Match
+  // 1. State Licensing Match. The state is compared; the licence class is shown, not judged.
+  const licenceAsked =
+    req.licenseRequired.status === "found" && req.licenseRequired.value ? req.licenseRequired.value : null;
+  // An upload can leave the state or trade empty: then neither passes nor fails.
+  const stateKnown = Boolean(bid.state);
   const stateMatch = profile.licensedStates.includes(bid.state);
   rows.push({
     id: "ko-state",
     gate: "Hard Knockout",
-    label: "State Contractor License",
+    label: "State Licence",
     bidRequirement:
       req.licenseRequired.status === "found" && req.licenseRequired.value
-        ? `${bid.state} — ${req.licenseRequired.value}`
-        : `Project located in ${bid.state}`,
+        ? `${bid.state || "State unclear"} — ${req.licenseRequired.value}`
+        : stateKnown
+          ? `Project located in ${bid.state}`
+          : "State unclear",
     companyValue: profile.licensedStates.length
-      ? `Licensed in ${profile.licensedStates.join(", ")}`
+      ? `Licensed in ${profile.licensedStates.join(", ")}${profile.licenseClass ? ` (${profile.licenseClass})` : ""}`
       : "No states selected",
-    status: stateMatch ? "pass" : "fail",
-    plainEnglish: stateMatch
-      ? `You hold an active license in ${bid.state}, satisfying the basic location eligibility rule.`
+    status: !stateKnown ? "not_found" : stateMatch ? "pass" : "fail",
+    plainEnglish: !stateKnown
+      ? "BidGate couldn't tell which state this job is in, so it didn't check your licence. Look for the project address."
+      : stateMatch
+      ? licenceAsked
+        ? `You're licensed in ${bid.state}. The bid asks for: ${licenceAsked}. BidGate compares the state only, so check that your licence class matches.`
+        : `You're licensed in ${bid.state}. BidGate compares the state only, so check whether the job needs a specific licence class.`
       : `This project is in ${bid.state}, which is not in your licensed states (${profile.licensedStates.join(", ") || "none"}). Bidding without the proper state license at submission causes rejection on most public bids.`,
-    actionHint: stateMatch
-      ? "Double-check exact license class code on the bid form."
+    actionHint: !stateKnown
+      ? "Find the project's state and check that you're licensed there."
+      : stateMatch
+      ? "Check your licence class and expiry date against the bid form."
       : "Skip this bid or confirm whether a licensed joint-venture partner is allowed.",
     page: req.licenseRequired.page ?? 1,
     section: req.licenseRequired.section,
@@ -86,23 +113,26 @@ export function evaluateBidForCompany(
     filename: bid.filename,
   });
   if (stateMatch) {
-    pros.push(`Licensed in ${bid.state} — meets project state requirement.`);
-  } else {
+    pros.push(`Licensed in ${bid.state}. Check that your licence class matches.`);
+  } else if (stateKnown) {
     tradeLocationScore -= 65;
     eligibilityScore -= 35;
     cons.push(`Hard knockout: Not licensed in ${bid.state}.`);
   }
 
   // 2. Sector / Trade Alignment
-  const primaryHit = profile.sectors.includes(bid.primarySector);
-  const secondaryHit = bid.secondarySectors.some((s) =>
+  const sectorKnown = Boolean(bid.primarySector);
+  const primaryHit = bid.primarySector !== "" && profile.sectors.includes(bid.primarySector);
+  const secondaryHit = sectorKnown && bid.secondarySectors.some((s) =>
     profile.sectors.some(
       (ps) =>
         ps.toLowerCase() === s.toLowerCase() ||
         s.toLowerCase().includes(ps.split(" ")[0].toLowerCase())
     )
   );
-  const sectorStatus: CheckStatus = primaryHit
+  const sectorStatus: CheckStatus = !sectorKnown
+    ? "not_found"
+    : primaryHit
     ? "pass"
     : secondaryHit
       ? "warning"
@@ -113,22 +143,27 @@ export function evaluateBidForCompany(
     label: "Core Trade / Sector Fit",
     bidRequirement: bid.secondarySectors.length
       ? `${bid.primarySector} (plus: ${bid.secondarySectors.slice(0, 2).join(", ")})`
-      : bid.primarySector,
+      : bid.primarySector || "Trade unclear",
     companyValue: profile.sectors.join(", ") || "None selected",
     status: sectorStatus,
-    plainEnglish: primaryHit
+    plainEnglish: !sectorKnown
+      ? "BidGate couldn't tell which trade leads this job, so it didn't check the fit."
+      : primaryHit
       ? `${bid.primarySector} is one of your core sectors.`
       : secondaryHit
         ? `Your company overlaps with a secondary scope on this job, not the primary scope (${bid.primarySector}). Consider bidding as a subcontractor rather than prime GC.`
         : `This project is ${bid.primarySector}, which falls outside your selected company sectors.`,
-    actionHint: primaryHit
+    actionHint: !sectorKnown
+      ? "Read the scope of work and decide if it's your kind of job."
+      : primaryHit
       ? "Good fit for self-performing or leading the prime bid."
       : secondaryHit
         ? "Bid your specialty trade package to a prime GC."
         : "No-Go unless expanding into this sector.",
     page: 1,
-    section: "Cover / Scope of Work",
-    quote: bid.projectSummaryPlainEnglish,
+    section: "Cover page",
+    quote: null,
+    summary: bid.projectSummaryPlainEnglish,
     verifiedInText: null,
     filename: bid.filename,
   });
@@ -137,7 +172,7 @@ export function evaluateBidForCompany(
   } else if (secondaryHit) {
     tradeLocationScore -= 25;
     cons.push(`Only matches secondary scope — primary sector is ${bid.primarySector}.`);
-  } else {
+  } else if (sectorKnown) {
     tradeLocationScore -= 60;
     cons.push(`Hard knockout: ${bid.primarySector} is outside your trade focus.`);
   }
@@ -146,47 +181,67 @@ export function evaluateBidForCompany(
   const bondRequired =
     req.performancePaymentBondPct.status === "found" &&
     (req.performancePaymentBondPct.value ?? 0) > 0;
+  const bondPctText = req.performancePaymentBondPct.display || "100%";
+  const singleLimit = profile.singleJobBondLimitUsd;
+  const bondedNow = profile.currentBondedWorkUsd ?? 0;
+  const roomLeft = Math.max(0, profile.aggregateBondLimitUsd - bondedNow);
+  const bondRoom = Math.min(singleLimit, roomLeft);
+  const allJobsIsTighter = roomLeft < singleLimit;
+  const limitText = allJobsIsTighter
+    ? `the ${formatUsd(roomLeft)} left in your all-jobs bond limit`
+    : `your ${formatUsd(singleLimit)} single-job limit`;
   let bondStatus: CheckStatus = "not_found";
   let bondText = "Verify project cost estimate";
-  if (bondRequired && bid.estimatedValueUsd) {
-    const requiredBondDollars =
-      bid.estimatedValueUsd * ((req.performancePaymentBondPct.value ?? 100) / 100);
-    if (requiredBondDollars <= profile.singleJobBondLimitUsd) {
+  if (bondRequired && !isSub && bondRoom <= 0) {
+    // No price is needed to know this one.
+    bondStatus = "fail";
+    bondText = `Hard knockout: the bid needs a ${bondPctText} bond and you have no bond capacity left (${limitText}).`;
+    financialScore -= 55;
+    eligibilityScore -= 30;
+    cons.push(bondText);
+    brokerGapItems.push(
+      `Surety Bond Gap (Ref: p.${req.performancePaymentBondPct.page ?? "?"}): ${bid.title} requires a ${bondPctText} bond and we have no capacity left.`
+    );
+  } else if (bondRequired && jobValueUsd) {
+    const requiredBondDollars = jobValueUsd * ((req.performancePaymentBondPct.value ?? 100) / 100);
+    const basis = ownPrice ? "at your price" : "est.";
+    if (requiredBondDollars <= bondRoom) {
       bondStatus = "pass";
-      bondText = isSub
-        ? `Even the full prime bond (~${formatUsd(requiredBondDollars)}) fits inside your ${formatUsd(profile.singleJobBondLimitUsd)} single-job limit — any sub-tier bond request will be covered.`
-        : `Est. bond ${formatUsd(requiredBondDollars)} fits inside your ${formatUsd(profile.singleJobBondLimitUsd)} single-job limit.`;
-      pros.push(
-        `Bonding capacity fits comfortably (${formatUsd(requiredBondDollars)} est. vs ${formatUsd(profile.singleJobBondLimitUsd)} limit).`
-      );
+      bondText =
+        isSub && !ownPrice
+          ? `Even the full prime bond (~${formatUsd(requiredBondDollars)}) fits inside ${limitText}, so any sub-tier bond request will be covered.`
+          : `The bond (${formatUsd(requiredBondDollars)} ${basis}) fits inside ${limitText}.`;
+      pros.push(`Bond fits: ${formatUsd(requiredBondDollars)} ${basis}, inside ${limitText}.`);
     } else if (isSub) {
       bondStatus = "warning";
-      bondText = `Sub-Tier Flow-Down Check: The prime contract requires a ${req.performancePaymentBondPct.display || "100%"} bond on the full project (~${formatUsd(requiredBondDollars)}), above your ${formatUsd(profile.singleJobBondLimitUsd)} cap. As a specialty subcontractor, your bond only covers your trade package — confirm sub-tier bonding with bidding GCs.`;
+      bondText = ownPrice
+        ? `A ${bondPctText} bond on your ${formatUsd(ownPrice)} price is above ${limitText}. Ask the bidding GCs whether they want a bond from their subs.`
+        : `Sub-Tier Flow-Down Check: The prime contract requires a ${bondPctText} bond on the full project (~${formatUsd(requiredBondDollars)}), above ${limitText}. As a specialty subcontractor, your bond only covers your trade package — confirm sub-tier bonding with bidding GCs.`;
       financialScore -= 15;
       cons.push(
-        `Verify sub-tier bond flow-down: Prime bond (~${formatUsd(requiredBondDollars)}) exceeds your ${formatUsd(profile.singleJobBondLimitUsd)} cap; confirm your trade package stays under limit.`
+        `Check if the GC wants a bond from subs: ${formatUsd(requiredBondDollars)} ${basis} is above ${limitText}.`
       );
       brokerGapItems.push(
-        `Sub-Tier Bond Check (Ref: p.${req.performancePaymentBondPct.page ?? "?"}): ${bid.title} has a ${req.performancePaymentBondPct.display || "100%"} prime bond (~${formatUsd(requiredBondDollars)} total project). Confirm if sub-tier bond is required for our scope (our single-job cap is ${formatUsd(profile.singleJobBondLimitUsd)}).`
+        `Sub-Tier Bond Check (Ref: p.${req.performancePaymentBondPct.page ?? "?"}): ${bid.title} has a ${bondPctText} prime bond (${formatUsd(requiredBondDollars)} ${basis}). Confirm if a sub-tier bond is required for our scope. That is above ${limitText}.`
       );
     } else {
       bondStatus = "fail";
-      const shortfall = requiredBondDollars - profile.singleJobBondLimitUsd;
-      bondText = `Hard knockout: Estimated ${req.performancePaymentBondPct.display || "100%"} bond (${formatUsd(requiredBondDollars)}) exceeds your single-job limit by ${formatUsd(shortfall)}.`;
+      const shortfall = requiredBondDollars - bondRoom;
+      bondText = `Hard knockout: the ${bondPctText} bond (${formatUsd(requiredBondDollars)} ${basis}) is ${formatUsd(shortfall)} more than ${limitText}.`;
       financialScore -= 55;
       eligibilityScore -= 30;
       cons.push(bondText);
       brokerGapItems.push(
-        `Surety Bond Gap (Ref: p.${req.performancePaymentBondPct.page ?? "?"}): ${bid.title} requires ${req.performancePaymentBondPct.display || "100%"} bond (~${formatUsd(requiredBondDollars)} est.), which is ${formatUsd(shortfall)} above our ${formatUsd(profile.singleJobBondLimitUsd)} single-job cap.`
+        `Surety Bond Gap (Ref: p.${req.performancePaymentBondPct.page ?? "?"}): ${bid.title} requires a ${bondPctText} bond (${formatUsd(requiredBondDollars)} ${basis}), which is ${formatUsd(shortfall)} more than ${limitText}.`
       );
     }
-  } else if (bondRequired && !bid.estimatedValueUsd) {
+  } else if (bondRequired) {
     bondStatus = "warning";
     bondText = isSub
-      ? `Prime contract requires a ${req.performancePaymentBondPct.display || "100%"} P&P bond (total project budget not stated in PDF). As a subcontractor, confirm with bidding GCs whether sub-tier bonding applies and keep your trade quote under ${formatUsd(profile.singleJobBondLimitUsd)}.`
-      : `A ${req.performancePaymentBondPct.display || "100%"} Performance & Payment bond is required, but no official dollar budget was found in the PDF. Confirm your estimated bid stays under ${formatUsd(profile.singleJobBondLimitUsd)}.`;
+      ? `Prime contract requires a ${bondPctText} P&P bond, and the bid gives no job value. Enter your price above to check it, and ask the bidding GCs whether subs need a bond.`
+      : `A ${bondPctText} performance and payment bond is required, but the bid gives no job value. Enter your expected price above to check it against ${limitText}.`;
     financialScore -= 10;
-    cons.push(`Bond required (${req.performancePaymentBondPct.display}), but project budget is not stated in PDF.`);
+    cons.push(`Bond required (${bondPctText}), but the bid gives no job value to check it against.`);
   } else if (req.performancePaymentBondPct.status === "not_found") {
     bondText = "Bond percentage was not found in the analyzed pages. Verify manually in Division 00.";
     financialScore -= 5;
@@ -201,9 +256,11 @@ export function evaluateBidForCompany(
     label: isSub ? "P&P Bond (Verify Sub-Tier Flow-Down)" : "Performance & Payment Bond",
     bidRequirement:
       req.performancePaymentBondPct.status === "found"
-        ? `${req.performancePaymentBondPct.display || `${req.performancePaymentBondPct.value}%`} (Est. value: ${bid.estimatedValueDisplay})`
+        ? `${req.performancePaymentBondPct.display || `${req.performancePaymentBondPct.value}%`} (${ownPrice ? `your price: ${formatUsd(ownPrice)}` : `Est. value: ${bid.estimatedValueDisplay}`})`
         : "Not Found — Verify Manually",
-    companyValue: `${formatUsd(profile.singleJobBondLimitUsd)} single-job limit${isSub ? " (Sub)" : ""}`,
+    companyValue: allJobsIsTighter
+      ? `${formatUsd(roomLeft)} left of your ${formatUsd(profile.aggregateBondLimitUsd)} all-jobs limit`
+      : `${formatUsd(singleLimit)} single-job limit${isSub ? " (Sub)" : ""}`,
     status: bondStatus,
     plainEnglish: bondText,
     actionHint: isSub
@@ -368,6 +425,14 @@ export function evaluateBidForCompany(
       glStatus = "pass";
       glText = `Your ${formatUsd(profile.generalLiabilityLimitUsd)} GL limit meets the ${formatUsd(needed)} requirement.`;
       pros.push(`General Liability insurance (${formatUsd(profile.generalLiabilityLimitUsd)}) meets bid limit.`);
+    } else if (profile.generalLiabilityLimitUsd <= 0) {
+      glStatus = "fail";
+      glText = `Hard knockout: the bid requires ${formatUsd(needed)} of general liability cover and your profile shows none. You can't sign the contract without it.`;
+      commercialScore -= 45;
+      cons.push(`Hard knockout: no general liability insurance (need ${formatUsd(needed)}).`);
+      brokerGapItems.push(
+        `General Liability (Ref: p.${req.generalLiabilityMinUsd.page ?? "?"}): Need a new policy, ${formatUsd(needed)} per occurrence. We have none today.`
+      );
     } else {
       glStatus = "warning";
       const gap = needed - profile.generalLiabilityLimitUsd;
@@ -385,7 +450,7 @@ export function evaluateBidForCompany(
   }
   rows.push({
     id: "com-gl",
-    gate: "Commercial Fit",
+    gate: glStatus === "fail" ? "Hard Knockout" : "Commercial Fit",
     label: "General Liability Insurance (per occurrence)",
     bidRequirement:
       req.generalLiabilityMinUsd.status === "found"
@@ -395,7 +460,7 @@ export function evaluateBidForCompany(
     status: glStatus,
     plainEnglish: glText,
     actionHint:
-      glStatus === "warning"
+      glStatus === "warning" || glStatus === "fail"
         ? "Send this requirement to your insurance broker before bid day to quote the cost add."
         : "Verify Additional Insured / Primary & Non-Contributory endorsements.",
     page: req.generalLiabilityMinUsd.page,
@@ -485,41 +550,40 @@ export function evaluateBidForCompany(
   // 10. Project Size Sweet Spot
   let sizeStatus: CheckStatus = "not_found";
   let sizeText = "No official engineer's estimate stated in PDF — confirm job value matches your sweet spot.";
-  if (bid.estimatedValueUsd) {
+  if (jobValueUsd) {
+    const what = ownPrice ? "Your price" : "Estimated value";
     if (
-      bid.estimatedValueUsd >= profile.minProjectSizeUsd &&
-      bid.estimatedValueUsd <= profile.maxProjectSizeUsd
+      jobValueUsd >= profile.minProjectSizeUsd &&
+      jobValueUsd <= profile.maxProjectSizeUsd
     ) {
       sizeStatus = "pass";
-      sizeText = `Estimated value (${formatUsd(bid.estimatedValueUsd)}) sits right inside your sweet spot.`;
-      pros.push(`Ideal job size (${formatUsd(bid.estimatedValueUsd)}).`);
-    } else if (bid.estimatedValueUsd > profile.maxProjectSizeUsd) {
+      sizeText = `${what} (${formatUsd(jobValueUsd)}) sits right inside your sweet spot.`;
+      pros.push(`Ideal job size (${formatUsd(jobValueUsd)}).`);
+    } else if (jobValueUsd > profile.maxProjectSizeUsd) {
       sizeStatus = "warning";
-      sizeText = isSub
-        ? `Total prime project (~${formatUsd(bid.estimatedValueUsd)}) exceeds your ${formatUsd(profile.maxProjectSizeUsd)} target max, but your trade package share may still fit your sweet spot.`
-        : `Estimated value (${formatUsd(bid.estimatedValueUsd)}) is above your preferred max (${formatUsd(profile.maxProjectSizeUsd)}). Stretch jobs strain cash flow and supervision.`;
-      financialScore -= isSub ? 10 : 25;
-      cons.push(`Job size (${formatUsd(bid.estimatedValueUsd)}) exceeds your ${formatUsd(profile.maxProjectSizeUsd)} target max.`);
+      sizeText = isSub && !ownPrice
+        ? `Total prime project (~${formatUsd(jobValueUsd)}) exceeds your ${formatUsd(profile.maxProjectSizeUsd)} target max, but your trade package share may still fit your sweet spot.`
+        : `${what} (${formatUsd(jobValueUsd)}) is above your preferred max (${formatUsd(profile.maxProjectSizeUsd)}). Stretch jobs strain cash flow and supervision.`;
+      financialScore -= isSub && !ownPrice ? 10 : 25;
+      cons.push(`Job size (${formatUsd(jobValueUsd)}) exceeds your ${formatUsd(profile.maxProjectSizeUsd)} target max.`);
     } else {
       sizeStatus = "warning";
-      sizeText = `Estimated value (${formatUsd(bid.estimatedValueUsd)}) is below your preferred minimum (${formatUsd(profile.minProjectSizeUsd)}).`;
+      sizeText = `${what} (${formatUsd(jobValueUsd)}) is below your preferred minimum (${formatUsd(profile.minProjectSizeUsd)}).`;
       financialScore -= 12;
-      cons.push(`Job size (${formatUsd(bid.estimatedValueUsd)}) is smaller than your typical floor.`);
+      cons.push(`Job size (${formatUsd(jobValueUsd)}) is smaller than your typical floor.`);
     }
   }
   rows.push({
     id: "com-size",
     gate: "Commercial Fit",
     label: "Project Size Sweet Spot",
-    bidRequirement: bid.estimatedValueDisplay,
+    bidRequirement: ownPrice ? `Not stated (your price: ${formatUsd(ownPrice)})` : bid.estimatedValueDisplay,
     companyValue: `${formatUsd(profile.minProjectSizeUsd)} – ${formatUsd(profile.maxProjectSizeUsd)}`,
     status: sizeStatus,
     plainEnglish: sizeText,
     page: bid.estimatedValuePage ?? 1,
     section: "Project Overview / Estimate",
-    quote:
-      bid.estimatedValueQuote ||
-      (bid.estimatedValueDisplay !== "Not Stated in Document" ? bid.estimatedValueDisplay : null),
+    quote: bid.estimatedValueQuote || null,
     verifiedInText: null,
     filename: bid.filename,
   });
@@ -625,8 +689,11 @@ export function evaluateBidForCompany(
     filename: bid.filename,
   });
 
+  const goalStated = req.dbeMbeGoalPct.status === "found" && (req.dbeMbeGoalPct.value ?? 0) > 0;
+  // A goal the bid itself calls voluntary or aspirational can't cost you the job, so it costs no points.
+  const goalVoluntary = goalStated && req.dbeMbeGoalPct.isMandatory === false;
   const dbeStatus: CheckStatus =
-    req.dbeMbeGoalPct.status === "found" && (req.dbeMbeGoalPct.value ?? 0) > 0
+    goalStated && !goalVoluntary
       ? "warning"
       : req.dbeMbeGoalPct.status === "found"
         ? "pass"
@@ -638,10 +705,10 @@ export function evaluateBidForCompany(
   rows.push({
     id: "com-dbe",
     gate: "Commercial Fit",
-    label: "DBE / MBE / OMWBE Goal",
+    label: "Small or Diverse Business Goal",
     bidRequirement:
       req.dbeMbeGoalPct.status === "found"
-        ? req.dbeMbeGoalPct.display || `${req.dbeMbeGoalPct.value}%`
+        ? `${req.dbeMbeGoalPct.display || `${req.dbeMbeGoalPct.value}%`}${goalVoluntary ? " (voluntary)" : ""}`
         : "Not Found — Verify Manually",
     companyValue: profile.certifications.length
       ? `Certs: ${profile.certifications.join(", ")}`
@@ -650,7 +717,9 @@ export function evaluateBidForCompany(
     plainEnglish:
       dbeStatus === "warning"
         ? "Minority/disadvantaged business goal appears in the packet. Under the Sept 2026 USDOT final rule, federal-aid DBE goals are suspended during state UCP reevaluation — state/local programs remain separate. Send an RFI to confirm."
-        : "No mandatory DBE/MBE participation goal detected.",
+        : goalVoluntary
+          ? "The bid sets this goal but calls it voluntary, so missing it doesn't rule you out. It has no effect on your score."
+          : "No mandatory DBE/MBE participation goal detected.",
     page: req.dbeMbeGoalPct.page,
     section: req.dbeMbeGoalPct.section,
     quote: req.dbeMbeGoalPct.quote,
@@ -742,17 +811,16 @@ export function evaluateBidForCompany(
 
   // Compute Limit Utilization metrics (% of Company Limit consumed by Bid Requirement)
   const exposureMetrics: ExposureMetric[] = [];
-  if (bondRequired && bid.estimatedValueUsd && profile.singleJobBondLimitUsd > 0) {
-    const estBond =
-      bid.estimatedValueUsd * ((req.performancePaymentBondPct.value ?? 100) / 100);
-    const rawPct = Math.round((estBond / profile.singleJobBondLimitUsd) * 100);
+  if (bondRequired && jobValueUsd && bondRoom > 0) {
+    const estBond = jobValueUsd * ((req.performancePaymentBondPct.value ?? 100) / 100);
+    const rawPct = Math.round((estBond / bondRoom) * 100);
     exposureMetrics.push({
       metric: "Bonding Cap",
       utilizationPct: Math.min(200, rawPct),
       rawUtilizationPct: rawPct,
       bidDisplay: formatUsd(estBond),
-      limitDisplay: formatUsd(profile.singleJobBondLimitUsd),
-      status: rawPct > 100 ? "fail" : rawPct >= 80 ? "warning" : "pass",
+      limitDisplay: formatUsd(bondRoom),
+      status: rawPct > 100 ? (isSub ? "warning" : "fail") : rawPct >= 80 ? "warning" : "pass",
     });
   }
   if (
@@ -839,6 +907,10 @@ export function evaluateBidForCompany(
     ? " Evaluated with Subcontractor lens (prime-only bond & self-perform rules flagged as sub-tier flow-down checks)."
     : "";
 
+  const checksTotal = rows.length;
+  const checksStated = checksTotal - notFoundCount;
+  let heldForMissing = false;
+
   let verdict: EvaluationResult["verdict"] = "GO";
   let verdictHeadline = "GO — Strong Fit for Your Company";
   let verdictSummary = `No hard knockouts found for ${cleanCompanyName}. Review the bid-day checklist, double-check highlighted commercial terms, and proceed to estimating.${roleSuffix}`;
@@ -850,7 +922,12 @@ export function evaluateBidForCompany(
   } else if (warningCount >= 2 || overallScore < 75) {
     verdict = "CONDITIONAL_GO";
     verdictHeadline = "CONDITIONAL GO — Price Risks & Send RFIs First";
-    verdictSummary = `You can legally bid this project, but ${warningCount} commercial gap${warningCount === 1 ? "" : "s"} (such as insurance limits, LDs, or 2026 rules) need broker quotes, contingencies, or pre-bid RFIs before you commit.${roleSuffix}`;
+    verdictSummary = `Nothing found rules you out, but ${warningCount} commercial gap${warningCount === 1 ? "" : "s"} (such as insurance limits, LDs, or 2026 rules) need broker quotes, contingencies, or pre-bid RFIs before you commit.${roleSuffix}`;
+  } else if (checksStated < MIN_STATED_FOR_GO || !stateKnown || !sectorKnown) {
+    verdict = "CONDITIONAL_GO";
+    heldForMissing = true;
+    verdictHeadline = "CONDITIONAL GO — Too Much Isn't Stated";
+    verdictSummary = `Nothing found rules ${cleanCompanyName} out, but the bid only answers ${checksStated} of our ${checksTotal} checks. Ask the agency about the other ${notFoundCount} before you commit.${roleSuffix}`;
   }
 
   // Ensure positive & negative summaries always stay crisp and helpful
@@ -876,6 +953,9 @@ export function evaluateBidForCompany(
     warningCount,
     passCount,
     notFoundCount,
+    checksStated,
+    checksTotal,
+    heldForMissing,
     categoryScores: [
       { name: "Eligibility", score: dimEligibility, weightPct: wEligibility, fullMark: 100 },
       { name: "Trade & State", score: dimTradeLoc, weightPct: wTradeLoc, fullMark: 100 },

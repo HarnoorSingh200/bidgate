@@ -52,13 +52,8 @@ def collect_targets(bid: dict[str, Any]) -> set[tuple[int, str]]:
                 walk(value)
 
     walk(bid)
-    # Two rows the scoring engine builds itself (web/src/lib/scoring-engine.ts).
-    add(1, bid.get("projectSummaryPlainEnglish"))
-    display = bid.get("estimatedValueDisplay")
-    add(
-        bid.get("estimatedValuePage"),
-        bid.get("estimatedValueQuote") or (display if display != "Not Stated in Document" else ""),
-    )
+    # A row the scoring engine builds itself (web/src/lib/scoring-engine.ts).
+    add(bid.get("estimatedValuePage"), bid.get("estimatedValueQuote"))
     return found
 
 

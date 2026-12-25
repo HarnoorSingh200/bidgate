@@ -1,0 +1,5 @@
+# Same bytes on every computer: bash needs LF, applied migrations are checked by checksum,
+# and the pdf.js files are copies.
+*.sh text eol=lf
+*.sql text eol=lf
+web/public/pdfjs/** -text

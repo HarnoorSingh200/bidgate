@@ -286,8 +286,8 @@
       "page": 22,
       "section": "9.A.1",
       "quote": "The Contractor shall be liable to the City of Springfield for fixed, agreed and liquidated damages for each and every calendar day of delay in the amount of $500 per day.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "risk-5",
@@ -532,7 +532,7 @@
     "estimatedAwsCostUsd": 0.0781,
     "textractCostUsd": 0.0,
     "bedrockCostUsd": 0.0781,
-    "verifiedCitations": 29,
+    "verifiedCitations": 30,
     "totalCitationsChecked": 30,
     "fileSizeMb": 11.21,
     "requirementsRerun": {

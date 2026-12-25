@@ -34,3 +34,9 @@ pipeline/cache/exports/
 
 # Uncropped screenshots (they show other projects)
 Screenshot (*.png
+
+# Demo video: big files and working frames that can be made again (keep the finished .mp4 files yourself)
+video/**/renders/*.mp4
+video/**/*.wav
+video/**/tools/sheets/
+video/**/.hyperframes/

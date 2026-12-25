@@ -1,0 +1,154 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: BidGate bid reader. A Lambda that reads a visitor's own bid with Textract and Bedrock and saves the result in the site's database for a day. Set up with infra/deploy-bid-reader.sh.
+
+Parameters:
+  Environment:
+    Type: String
+    AllowedValues: [preview, production]
+  BackendUrl:
+    Type: String
+    Description: BackendUrl from "aws amplifygen3 backend info -e <environment>"
+    AllowedPattern: "https://.+"
+  AppId:
+    Type: String
+    Description: The Amplify app name in its ARN. The Lambda may only connect to this app's database, in this environment.
+    AllowedPattern: "[A-Za-z0-9-]+"
+  KeySha256:
+    Type: String
+    NoEcho: true
+    Description: SHA-256 of the key the website sends. The key itself is only kept as an Amplify secret.
+    AllowedPattern: "[0-9a-f]{64}"
+
+Resources:
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/bidgate-reader-${Environment}
+      RetentionInDays: 30
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: read-bids
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: WriteOwnLogs
+                Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt LogGroup.Arn
+              - Sid: AskNovaPro
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                # The US profile sends each call to one of several US regions, so the model is allowed in all of them.
+                Resource:
+                  - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.amazon.nova-pro-v1:0
+                  - arn:aws:bedrock:us-*::foundation-model/amazon.nova-pro-v1:0
+              - Sid: ReadScans
+                Effect: Allow
+                Action: textract:DetectDocumentText
+                Resource: "*" # Textract has no narrower choice for this call
+              - Sid: StartItselfInTheBackground
+                Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:bidgate-reader-${Environment}
+              - Sid: SaveResults
+                Effect: Allow
+                Action: amplifygen3:Connect
+                Resource: !Sub arn:aws:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/${AppId}/environment/${Environment}/branch/*
+
+  Function:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub bidgate-reader-${Environment}
+      Runtime: python3.14
+      Architectures: [arm64]
+      Handler: bid_reader.handler
+      MemorySize: 1024
+      Timeout: 900
+      Role: !GetAtt FunctionRole.Arn
+      LoggingConfig: { LogGroup: !Ref LogGroup }
+      Environment:
+        Variables:
+          BACKEND_URL: !Ref BackendUrl
+          KEY_SHA256: !Ref KeySha256
+      Code:
+        # A placeholder. deploy-bid-reader.sh puts in the real code from pipeline/.
+        ZipFile: |
+          def handler(event, context):
+              return {"statusCode": 503, "body": "{}"}
+
+  # A failed background run must not start again: it would pay the AI twice for one upload.
+  NoRetries:
+    Type: AWS::Lambda::EventInvokeConfig
+    Properties:
+      FunctionName: !Ref Function
+      Qualifier: $LATEST
+      MaximumRetryAttempts: 0
+      MaximumEventAgeInSeconds: 120
+
+  # The address is open to the internet; bid_reader.py turns away every call without the website's key.
+  Url:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !Ref Function
+      AuthType: NONE
+
+  UrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+
+  UrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+  ScheduleRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } }
+      Policies:
+        - PolicyName: run-clean-up
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt Function.Arn
+
+  # Every 6 hours, so a result is gone within 30 hours at the latest. It also keeps the free database awake.
+  CleanUp:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: !Sub bidgate-reader-clean-up-${Environment}
+      Description: Deletes BidGate results older than a day
+      ScheduleExpression: rate(6 hours)
+      FlexibleTimeWindow: { Mode: "OFF" }
+      Target:
+        Arn: !GetAtt Function.Arn
+        RoleArn: !GetAtt ScheduleRole.Arn
+        Input: '{"clean": true}'
+
+Outputs:
+  ReaderUrl:
+    Value: !GetAtt Url.FunctionUrl

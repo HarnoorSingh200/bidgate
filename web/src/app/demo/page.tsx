@@ -11,6 +11,8 @@ import s from "@/components/demo/shell.module.css";
 import ui from "@/components/demo/ui.module.css";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/motion";
 import { BIDS, loadBid } from "@/lib/bid-assets";
+import { checkFile, FileProblem, type Progress } from "@/lib/upload/check-file";
+import type { UploadLimits } from "@/lib/upload/limits";
 import { PRESET_COMPANIES } from "@/lib/presets";
 import { BidReviewState, BidSummary, CompanyProfile, ExtractedBid } from "@/lib/types";
 
@@ -41,6 +43,10 @@ export default function DemoWorkspacePage() {
   const [reviewByBidId, setReviewByBidId] = useState<Record<string, BidReviewState>>({});
   const [reading, setReading] = useState<BidSummary | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [upload, setUpload] = useState<(Progress & { name: string }) | null>(null);
+  const [myBids, setMyBids] = useState<ExtractedBid[]>([]);
+  const stopUpload = useRef<AbortController | null>(null);
+  const busy = Boolean(reading || upload);
 
   const go = (next: Step) => {
     setStep(next);
@@ -59,6 +65,27 @@ export default function DemoWorkspacePage() {
       setErrorMsg("This bid couldn't be loaded. Pick it again or choose another bid.");
     } finally {
       setReading(null);
+    }
+  };
+
+  const handleUpload = async (file: File, limits: UploadLimits) => {
+    const stop = new AbortController();
+    stopUpload.current = stop;
+    setErrorMsg(null);
+    setUpload({ name: file.name, stage: "Opening your file", done: 0 });
+    window.scrollTo({ top: 0 });
+    try {
+      const bid = await checkFile(file, limits, (p) => setUpload({ ...p, name: file.name }), stop.signal);
+      setMyBids((prev) => [bid, ...prev.filter((b) => b.filename !== bid.filename)]);
+      setSelectedBid(bid);
+      go(3);
+    } catch (err) {
+      if (!stop.signal.aborted) {
+        if (!(err instanceof FileProblem)) console.error(err);
+        setErrorMsg(err instanceof FileProblem ? err.message : "This file couldn't be read on your device. Try a newer browser or another PDF.");
+      }
+    } finally {
+      setUpload(null);
     }
   };
 
@@ -82,7 +109,7 @@ export default function DemoWorkspacePage() {
         <nav aria-label="Progress" className={s.track}>
           <ol className={s.steps}>
             {STEPS.map((st) => {
-              const clickable = !reading && (st.num <= 2 || Boolean(selectedBid));
+              const clickable = !busy && (st.num <= 2 || Boolean(selectedBid));
               const done = step > st.num;
               return (
                 <li key={st.num} className={s.stepItem} data-done={done || undefined}>
@@ -111,7 +138,9 @@ export default function DemoWorkspacePage() {
           </p>
         )}
 
-        {reading ? (
+        {upload ? (
+          <ReadingUpload {...upload} onStop={() => stopUpload.current?.abort()} />
+        ) : reading ? (
           <Reading bid={reading} company={profile.name} />
         ) : (
           <>
@@ -124,6 +153,12 @@ export default function DemoWorkspacePage() {
                 bids={BIDS}
                 onBack={() => go(1)}
                 onAnalyzeBid={handleAnalyzeBid}
+                myBids={myBids}
+                onUpload={handleUpload}
+                onOpenUpload={(bid) => {
+                  setSelectedBid(bid);
+                  go(3);
+                }}
               />
             )}
             {step === 3 && selectedBid && (
@@ -139,6 +174,36 @@ export default function DemoWorkspacePage() {
         )}
       </main>
     </div>
+  );
+}
+
+/* A visitor's own file takes a minute or more, so this shows real progress, not an animation. */
+function ReadingUpload({ name, stage, done, pages, onStop }: Progress & { name: string; onStop: () => void }) {
+  return (
+    <section className={s.reading} aria-label="Checking your file">
+      <div className={s.readingInner}>
+        <p className={s.readingWho} style={{ overflowWrap: "anywhere" }}>
+          {name}
+        </p>
+        <p className={s.readingNum}>{pages ?? "…"}</p>
+        <p className={s.readingOf}>pages in your file</p>
+        <div
+          className={s.readingTrack}
+          role="progressbar"
+          aria-label="Progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(done * 100)}
+        >
+          <div className={s.readingFill} style={{ width: `${Math.round(done * 100)}%`, transition: "width .4s ease" }} />
+        </div>
+        <p className={s.readingStage}>{stage}</p>
+        <p className={ui.small}>A big file can take a few minutes. Keep this tab open.</p>
+        <button type="button" className={`${ui.btnLine} ${s.readingStop}`} onClick={onStop}>
+          Stop
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -177,7 +242,7 @@ function Reading({ bid, company }: { bid: BidSummary; company: string }) {
     <section className={s.reading} aria-live="polite" aria-label="Loading the bid analysis">
       <div ref={ref} className={s.readingInner}>
         <p className={s.readingWho}>
-          {bid.ownerAgency}, {bid.state}
+          {[bid.ownerAgency, bid.state].filter(Boolean).join(", ")}
         </p>
         <p className={s.readingNum}>0</p>
         <p className={s.readingOf}>pages in this bid package</p>

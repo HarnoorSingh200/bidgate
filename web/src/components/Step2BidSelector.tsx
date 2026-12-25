@@ -2,9 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import { CheckCircle2, XCircle, Search, FileText } from "lucide-react";
-import { ALL_SECTORS, BidSummary, CompanyProfile } from "@/lib/types";
+import { ALL_SECTORS, BidSummary, CompanyProfile, ExtractedBid } from "@/lib/types";
+import type { UploadLimits } from "@/lib/upload/limits";
 import { getCoverage } from "@/lib/coverage";
 import { PdfPreviewDialog } from "./PdfPreviewDialog";
+import { UploadCard } from "./UploadCard";
 import ui from "./demo/ui.module.css";
 import s from "./demo/bids.module.css";
 
@@ -13,9 +15,12 @@ interface Step2Props {
   bids: BidSummary[];
   onBack: () => void;
   onAnalyzeBid: (bidId: string) => void;
+  myBids: ExtractedBid[];
+  onUpload: (file: File, limits: UploadLimits) => void;
+  onOpenUpload: (bid: ExtractedBid) => void;
 }
 
-export function Step2BidSelector({ profile, bids, onBack, onAnalyzeBid }: Step2Props) {
+export function Step2BidSelector({ profile, bids, onBack, onAnalyzeBid, myBids, onUpload, onOpenUpload }: Step2Props) {
   const [previewBid, setPreviewBid] = useState<BidSummary | null>(null);
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState("all");
@@ -46,7 +51,7 @@ export function Step2BidSelector({ profile, bids, onBack, onAnalyzeBid }: Step2P
           <h1 className={ui.title}>Pick a bid package</h1>
           <p className={ui.lead}>
             {bids.length > 0 ? `${bids.length} real public bids` : "Real public bids"}
-            {pageRange ? `, ${pageRange} pages each` : ""}. Preview any of them, then check it against your company.
+            {pageRange ? `, ${pageRange} pages each` : ""}. Preview any of them, or bring your own, then check it against your company.
           </p>
         </div>
         <div className={s.who}>
@@ -60,6 +65,8 @@ export function Step2BidSelector({ profile, bids, onBack, onAnalyzeBid }: Step2P
           </button>
         </div>
       </header>
+
+      <UploadCard mine={myBids} onFile={onUpload} onOpen={onOpenUpload} />
 
       {bids.length > 0 && (
         <div className={s.filters} role="search">

@@ -17,7 +17,7 @@ interface Step1Props {
 type WeightKey = keyof CompanyProfile["scoringWeights"];
 
 const WEIGHTS: { key: WeightKey; label: string; hint: string }[] = [
-  { key: "eligibility", label: "Can you legally bid", hint: "Licence, prevailing wage, labour agreements, self-perform rules" },
+  { key: "eligibility", label: "Can you legally bid", hint: "State licence, prevailing wage, labour agreements, self-perform rules" },
   { key: "tradeLocation", label: "Is it your kind of work", hint: "Your trades and the states you're licensed in" },
   { key: "bondingSize", label: "Can you bond it", hint: "Bond capacity and the job sizes you like" },
   { key: "commercialSafety", label: "Will the contract hurt you", hint: "Insurance gaps, late fees, retainage, Buy America, price hold" },
@@ -34,6 +34,7 @@ const DEMO_STATES = ["CA", "OK", "OR", "SC", "WA"];
 const MONEY: { key: keyof CompanyProfile; label: string; step: number; help: string }[] = [
   { key: "singleJobBondLimitUsd", label: "Bond limit, one job", step: 250_000, help: "The largest single job your surety will bond" },
   { key: "aggregateBondLimitUsd", label: "Bond limit, all jobs", step: 500_000, help: "Total bonded work you can carry at once" },
+  { key: "currentBondedWorkUsd", label: "Bonded work you have now", step: 250_000, help: "Jobs already bonded. We take it off your all-jobs limit" },
   { key: "generalLiabilityLimitUsd", label: "General liability", step: 500_000, help: "Per occurrence" },
   { key: "umbrellaLimitUsd", label: "Umbrella / excess", step: 500_000, help: "On top of general liability" },
   { key: "maxProjectSizeUsd", label: "Largest job you want", step: 250_000, help: "Your comfortable upper size" },
@@ -239,7 +240,7 @@ export function Step1CompanyProfile({ profile, onChange, onContinue }: Step1Prop
             <p className={ui.small}>Enter whole dollars. 3500000 is $3.5M.</p>
             <div className={s.grid3}>
               {MONEY.map((m) => {
-                const v = profile[m.key] as number;
+                const v = (profile[m.key] as number | undefined) ?? 0;
                 return (
                   <label key={m.key} className={ui.field}>
                     <span className={ui.label}>

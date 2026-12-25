@@ -20,7 +20,7 @@ import {
   ExtractedBid,
   SignOffState,
 } from "@/lib/types";
-import { evaluateBidForCompany } from "@/lib/scoring-engine";
+import { evaluateBidForCompany, MIN_STATED_FOR_GO } from "@/lib/scoring-engine";
 import { getCoverage, pageList, alternativesText } from "@/lib/coverage";
 import { formatUsd } from "@/lib/format";
 import { makeReportPdf } from "@/lib/report/make-report";
@@ -140,40 +140,39 @@ export function Step3Dashboard({
 
   const supportsAddendumDemo = bid.id === "springfield-or-complete-bid-book";
 
-  // Simulated Addendum #1 for the Springfield, OR bid: shows how a late change moves the verdict.
+  // A made-up addendum for the Springfield, OR bid: shows how a late change moves the verdict.
+  // It never carries a page number or a quote, because no real page says this.
   const effectiveBid = useMemo<ExtractedBid>(() => {
     if (!supportsAddendumDemo || !addendumEnabled) return bid;
+    const madeUp = {
+      status: "found" as const,
+      page: null,
+      section: null,
+      quote: null,
+      quoteMatch: null,
+      verifiedInText: null,
+      alternatives: null,
+      condition: null,
+    };
     return {
       ...bid,
       keyDates: {
         ...bid.keyDates,
-        bidDueDate: {
-          ...bid.keyDates.bidDueDate,
-          value: "April 18, 2023 (Extended by Addendum #1)",
-        },
+        bidDueDate: { ...bid.keyDates.bidDueDate, ...madeUp, value: "April 18, 2023 (example)" },
       },
       structuredRequirements: {
         ...bid.structuredRequirements,
         liquidatedDamagesPerDayUsd: {
           ...bid.structuredRequirements.liquidatedDamagesPerDayUsd,
+          ...madeUp,
           value: 2500,
-          display: "$2,500/day (Addendum #1)",
-          status: "found",
-          plainEnglish:
-            "Addendum #1 raised daily liquidated damages from $500/day to $2,500/day beyond Substantial Completion.",
+          display: "$2,500/day (example)",
         },
         bidValidityDays: {
           ...bid.structuredRequirements.bidValidityDays,
+          ...madeUp,
           value: 120,
-          display: "120 days (Addendum #1)",
-          status: "found",
-          page: 13,
-          section: "Addendum #1 — Bid Hold Extension",
-          quote:
-            "Addendum #1 extends the irrevocable bid validity hold period to 120 calendar days from bid opening.",
-          plainEnglish:
-            "Addendum #1 requires holding lump-sum roofing pricing firm for 120 calendar days.",
-          verifiedInText: null,
+          display: "120 days (example)",
         },
       },
     };
@@ -187,6 +186,9 @@ export function Step3Dashboard({
   };
   const { checkedItems, signOffs, selectedRfis, rfiDrafts, agencyEmail } =
     review;
+  const { expectedPriceUsd, bidAs } = review;
+  const asksPrice = !bid.estimatedValueUsd;
+  const asksRole = profile.role === "Both";
 
   const coverage = getCoverage(bid);
   const insightsFailed = bid.extractionMeta.insightsFailedPages ?? [];
@@ -195,12 +197,12 @@ export function Step3Dashboard({
       SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity),
   );
   const baseEvaluation = useMemo(
-    () => evaluateBidForCompany(profile, bid),
-    [profile, bid],
+    () => evaluateBidForCompany(profile, bid, { expectedPriceUsd, bidAs }),
+    [profile, bid, expectedPriceUsd, bidAs],
   );
   const evaluation = useMemo(
-    () => evaluateBidForCompany(profile, effectiveBid),
-    [profile, effectiveBid],
+    () => evaluateBidForCompany(profile, effectiveBid, { expectedPriceUsd, bidAs }),
+    [profile, effectiveBid, expectedPriceUsd, bidAs],
   );
   const scoreDelta = evaluation.overallScore - baseEvaluation.overallScore;
   const reqs = effectiveBid.structuredRequirements;
@@ -229,7 +231,7 @@ export function Step3Dashboard({
   const required = bid.complianceChecklist.filter((c) => c.mandatory);
   const optional = bid.complianceChecklist.filter((c) => !c.mandatory);
 
-  const tasks: {
+  const allTasks: {
     key: TaskKey;
     title: string;
     sub: string;
@@ -273,6 +275,8 @@ export function Step3Dashboard({
       total: bid.complianceChecklist.length,
     },
   ];
+  // Risky contract terms are only looked for in the example bids, so don't show an empty list as "none".
+  const tasks = allTasks.filter((t) => t.key !== "risks" || !bid.isUpload);
   const allDone = tasks.reduce((a, t) => a + Math.min(t.done, t.total), 0);
   const allTotal = Math.max(
     1,
@@ -282,6 +286,8 @@ export function Step3Dashboard({
   const verdictLine =
     evaluation.verdict === "NO_GO"
       ? `${profile.name} can't win this one. ${plural(knockouts.length, "requirement")} rule${knockouts.length === 1 ? "s" : ""} you out, so don't spend estimating time on it.`
+      : evaluation.heldForMissing
+        ? `Nothing found rules you out, but the bid leaves ${unknowns.length} of ${evaluation.checksTotal} checks unanswered. Settle those before you commit.`
       : evaluation.verdict === "CONDITIONAL_GO"
         ? `You can bid it, but ${plural(warnings.length, "term")} could cost you. Ask, quote and price them before bid day.`
         : "Nothing in the package rules you out. Take it to estimating.";
@@ -348,6 +354,7 @@ export function Step3Dashboard({
       page: row.page,
       section: row.section,
       quote: row.quote,
+      summary: row.summary,
       plainEnglish: row.plainEnglish,
       verifiedInText: row.verifiedInText,
       quoteMatch: row.quoteMatch,
@@ -456,7 +463,8 @@ export function Step3Dashboard({
       const blob = await makeReportPdf({
         profile,
         bid,
-        evaluation,
+        // Never the made-up addendum: the report is about the real bid.
+        evaluation: baseEvaluation,
         selectedRfis,
         rfiDrafts,
         signOffs,
@@ -469,7 +477,7 @@ export function Step3Dashboard({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `BidGate-Report-${bid.id}.pdf`;
+      a.download = `BidGate-Report-${bid.filename.replace(/\.pdf$/i, "")}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -505,11 +513,11 @@ export function Step3Dashboard({
           <div className={s.verdictText}>
             <p className={s.bidMeta}>
               <span>
-                {bid.ownerAgency}, {bid.state}
+                {[bid.ownerAgency, bid.state].filter(Boolean).join(", ")}
               </span>
               <span className={s.metaTag}>{bid.totalPages} pages</span>
               <span className={s.metaTag}>
-                Real public bid
+                {bid.isUpload ? "Your upload" : "Real public bid"}
               </span>
             </p>
             <h1 className={s.bidTitle}>{bid.title}</h1>
@@ -517,6 +525,12 @@ export function Step3Dashboard({
               {VERDICT_WORD[evaluation.verdict]}
             </p>
             <p className={s.verdictLine}>{verdictLine}</p>
+            {bid.isUpload && (
+              <p className={s.uploadNote}>
+                Your file was checked for requirements and dates only. We didn&apos;t look for risky contract terms, so read
+                those yourself.
+              </p>
+            )}
 
             <ul className={s.plan} aria-label="What's next">
               {knockouts.length > 0 && (
@@ -543,16 +557,18 @@ export function Step3Dashboard({
                   ask
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  className={s.planChip}
-                  onClick={() => goTask("risks")}
-                >
-                  <strong>{bid.commercialRisks.length}</strong>{" "}
-                  {bid.commercialRisks.length === 1 ? "risk" : "risks"} to price
-                </button>
-              </li>
+              {!bid.isUpload && (
+                <li>
+                  <button
+                    type="button"
+                    className={s.planChip}
+                    onClick={() => goTask("risks")}
+                  >
+                    <strong>{bid.commercialRisks.length}</strong>{" "}
+                    {bid.commercialRisks.length === 1 ? "risk" : "risks"} to price
+                  </button>
+                </li>
+              )}
               <li>
                 <button
                   type="button"
@@ -584,10 +600,14 @@ export function Step3Dashboard({
             </div>
             <p className={s.scoreLabel}>
               Fit score out of 100
+              <span className={s.scoreBasis}>
+                Based on {evaluation.checksStated} of {evaluation.checksTotal} checks. The other{" "}
+                {evaluation.notFoundCount} {evaluation.notFoundCount === 1 ? "is" : "are"} missing or unclear in the bid.
+              </span>
               <span>
                 {evaluation.hardKnockoutCount > 0
                   ? "Capped because of the knockouts"
-                  : `GO needs ${GO_LINE}+ and at most one risk`}
+                  : `GO needs ${GO_LINE}+, at most one risk, and ${MIN_STATED_FOR_GO} checks stated`}
               </span>
             </p>
             <div className={s.verdictActions}>
@@ -688,17 +708,77 @@ export function Step3Dashboard({
         )}
       </section>
 
+      {/* ==================================================== your numbers */}
+      {(asksPrice || asksRole) && (
+        <section className={s.whatIf} aria-labelledby="yours-title">
+          <div className={s.whatIfHead}>
+            <div>
+              <h2 id="yours-title" className={s.h3}>
+                {asksPrice ? "What would you bid?" : "How are you bidding this one?"}
+              </h2>
+              <p className={ui.small}>
+                {asksPrice
+                  ? "This bid gives no job value. Enter your price and BidGate can check your bond limit and job size."
+                  : "Some rules only apply to the prime contractor."}
+              </p>
+            </div>
+            <div className={s.yours}>
+              {asksRole && (
+                <label className={ui.field}>
+                  <span className={ui.label}>Bidding as</span>
+                  <select
+                    className={ui.select}
+                    value={bidAs ?? "GC"}
+                    onChange={(e) => {
+                      const next = e.target.value === "Subcontractor" ? "Subcontractor" : "GC";
+                      updateReview((prev) => ({ ...prev, bidAs: next }));
+                    }}
+                  >
+                    <option value="GC">Prime contractor</option>
+                    <option value="Subcontractor">Subcontractor</option>
+                  </select>
+                </label>
+              )}
+              {asksPrice && (
+                <label className={ui.field}>
+                  <span className={ui.label}>
+                    Your price, whole dollars
+                    {expectedPriceUsd ? <span className={ui.labelNote}>{formatUsd(expectedPriceUsd)}</span> : null}
+                  </span>
+                  <input
+                    className={`${ui.input} ${ui.mono}`}
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    step={50000}
+                    placeholder="3500000"
+                    value={expectedPriceUsd ?? ""}
+                    onChange={(e) => {
+                      const n = Math.max(0, Math.round(Number(e.target.value) || 0));
+                      updateReview((prev) => ({ ...prev, expectedPriceUsd: n || null }));
+                    }}
+                  />
+                </label>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ========================================================= what-if */}
       {supportsAddendumDemo && (
         <section className={s.whatIf} aria-labelledby="whatif-title">
           <div className={s.whatIfHead}>
             <div>
               <h2 id="whatif-title" className={s.h3}>
-                What if Addendum #1 lands?
+                <span className={s.madeUp}>Fictional example</span> What if the
+                agency changed the terms?
               </h2>
               <p className={ui.small}>
-                A sample addendum raises the late fee, sets a 120-day price hold
-                and moves the due date. Turn it on and the verdict recalculates.
+                We made this addendum up. The real bid doesn&apos;t say it, so it
+                has no page to show. It raises the late fee, sets a 120-day price
+                hold and moves the due date, so you can watch the verdict
+                recalculate. The downloaded report always uses the real bid.
               </p>
             </div>
             <label className={s.switch}>
@@ -709,7 +789,7 @@ export function Step3Dashboard({
                 onChange={() => setAddendumEnabled((x) => !x)}
               />
               <span className={s.switchTrack} aria-hidden="true" />
-              <span>{addendumEnabled ? "Addendum on" : "Addendum off"}</span>
+              <span>{addendumEnabled ? "Example on" : "Example off"}</span>
             </label>
           </div>
           {addendumEnabled && (
@@ -755,7 +835,7 @@ export function Step3Dashboard({
             </h2>
             <p className={ui.small}>
               {rows.length} requirements from the bid, checked against{" "}
-              {profile.name}. Each one links to its page.
+              {profile.name.replace(/\.$/, "")}. Each one links to its page.
             </p>
           </div>
           <Tally
@@ -1455,8 +1535,8 @@ export function Step3Dashboard({
             Want this for your own bids?
           </h2>
           <p className={s.waitlistText}>
-            This demo runs on six bids we&apos;ve already read. Leave your email
-            and we&apos;ll tell you when you can check your own.
+            Checking your own files is free for now, with a daily limit. Leave
+            your email and we&apos;ll tell you when you can check more.
           </p>
         </div>
         <WaitlistForm source="demo" />

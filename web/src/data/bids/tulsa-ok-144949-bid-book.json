@@ -157,15 +157,16 @@
       "value": 10,
       "display": "10%",
       "condition": null,
-      "programType": "State MBE/WBE",
+      "programType": "Small Business Enterprise",
       "status": "found",
       "page": 5,
       "section": "NOTICE TO BIDDERS",
       "quote": "The overall aspirational Small Business Enterprise utilization goal for this project is ten (10) percent.",
-      "plainEnglish": "10% MBE/WBE goal required.",
+      "plainEnglish": "The city hopes for 10% small business participation. It calls the goal aspirational.",
       "quoteMatch": "exact",
       "verifiedInText": true,
-      "valueInQuote": true
+      "valueInQuote": true,
+      "isMandatory": false
     },
     "buyAmericaBabaRequired": {
       "value": null,
@@ -221,10 +222,10 @@
       "status": "found",
       "page": 91,
       "section": "801.01. Description",
-      "quote": "High or low voltage shall be installed, maintained, connected or removed by a State of Oklahoma licensed Electrical contractor.",
+      "quote": "High or low voltage shall be installed. maintained, connected or removed by a State of Oklahoma licensed Electrical contractor",
       "plainEnglish": "State of Oklahoma licensed Electrical contractor required.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     "submissionChannel": {
       "value": "Sealed envelope",
@@ -247,9 +248,9 @@
       "actionHint": "Obtain necessary insurance before bidding.",
       "page": 5,
       "section": null,
-      "quote": "Bidder must furnish public liability and workmen's compensation insurance.",
-      "verifiedInText": false,
-      "quoteMatch": "close"
+      "quote": "furnish public liability and workmen's compensation insurance",
+      "verifiedInText": true,
+      "quoteMatch": "exact"
     },
     {
       "id": "risk-2",
@@ -274,8 +275,8 @@
       "page": 8,
       "section": null,
       "quote": "Time of completion is an essential part of the contract.",
-      "verifiedInText": false,
-      "quoteMatch": "close"
+      "verifiedInText": true,
+      "quoteMatch": "exact"
     },
     {
       "id": "risk-4",
@@ -312,9 +313,9 @@
       "actionHint": "Review indemnification requirements carefully.",
       "page": 67,
       "section": null,
-      "quote": "Contractor shall indemnify and save harmless the City and its employees.",
-      "verifiedInText": false,
-      "quoteMatch": "close"
+      "quote": "Contractor shall indemnify and save harmless the City and it's employees",
+      "verifiedInText": true,
+      "quoteMatch": "exact"
     },
     {
       "id": "risk-7",
@@ -390,9 +391,9 @@
       "plainEnglish": "Bidder must attend the mandatory Pre-Bid Conference to be eligible to bid.",
       "page": 4,
       "section": null,
-      "quote": "A MANDATORY Pre-Bid Conference is scheduled for Tuesday, August 5th, 2025 at 9:00 a.m. and will be held through video conferencing with Microsoft Teams, invitation presented on the City of Tulsa's website at this link: https://www.cityoftulsa.org/government/departments/engineering-services/construction-bids/. Attendance at the Pre-Bid Conference is MANDATORY. Bids will not be received from contractors who did not attend the Pre-Bid Conference.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quote": "A MANDATORY Pre-Bid Conference is scheduled for Tuesday, August 5th, 2025 at 9:00 a.m. and will be held through video conferencing with Microsoft Teams, invitation presented on the City of Tulsa's website at this link: https://www.cityoftulsa.org/government/departments/engin eering-services/construction-bids/ Attendance at the Pre-Bid Conference is MANDATORY. Bids will not be received from contractors who did not attend the Pre-Bid Conference",
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "chk-3",
@@ -498,9 +499,9 @@
       "plainEnglish": "Bidder must submit bid electronically to be eligible to bid.",
       "page": 79,
       "section": "102.10",
-      "quote": "Each bid Proposal shall be completed electronically on the electronic media provided, then printed, signed and submitted along with the electronic media and the complete bound copy of the contract documents or as instructed in the Notice to Bidders.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quote": "Each bid Proposal shall be completed electronically on the electronic media provided. then printed, signed and submitted along with the electronic media and the complete bound copy of the contract documents or as instructed in the Notice to Bidders",
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "chk-12",
@@ -510,9 +511,9 @@
       "plainEnglish": "Bidder must submit bid in a sealed envelope to be eligible to bid.",
       "page": 79,
       "section": "102.10",
-      "quote": "Each bid shall be enclosed in a sealed envelope addressed to City Clerk's Office The City of Tulsa One Technology Center 175 E. 2nd Street, Suite 260 Tulsa, Oklahoma 74103 or as otherwise instructed in the Notice to Bidders, and identified on the outside with the words: PROJECT NO. - Pre-qualification Certificate Number",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quote": "Each bid shall be enclosed in a sealed envelope addressed to City Clerk's Office The City of Tulsa One Technology Center 175 E. 2nd Street, Suite 260 Tulsa. Oklahoma 74103 or as otherwise instructed in the Notice to Bidders, and identified on the outside with the words: PROJECT NO. - . Pre-qualification Certificate Number",
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "chk-13",
@@ -523,8 +524,8 @@
       "page": 79,
       "section": "102.10",
       "quote": "Any bid received more than ninety-six (96) hours excluding Saturdays, Sundays and holidays before the time set for the opening of bids, or any bid received after the time set for opening of bids, shall be considered 'non-responsive' and shall be returned unopened to the bidder.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     }
   ],
   "preBidRfis": [
@@ -577,7 +578,7 @@
     "estimatedAwsCostUsd": 0.1317,
     "textractCostUsd": 0.075,
     "bedrockCostUsd": 0.0567,
-    "verifiedCitations": 28,
+    "verifiedCitations": 36,
     "totalCitationsChecked": 36,
     "fileSizeMb": 7.04,
     "pagesRead": 150,

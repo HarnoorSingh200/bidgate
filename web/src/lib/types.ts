@@ -42,6 +42,10 @@ export interface BidReviewState {
   selectedRfis: Record<string, boolean>;
   rfiDrafts: Record<string, string>;
   agencyEmail: string;
+  /** The bidder's own price, asked for when the bid gives no job value. */
+  expectedPriceUsd?: number | null;
+  /** How a company that does both is bidding this job. */
+  bidAs?: "GC" | "Subcontractor";
 }
 
 export interface ScoringWeights {
@@ -60,6 +64,8 @@ export interface CompanyProfile {
   licensedStates: string[];
   singleJobBondLimitUsd: number;
   aggregateBondLimitUsd: number;
+  /** Bonded work already on the books. It uses up part of the all-jobs limit. */
+  currentBondedWorkUsd?: number;
   minProjectSizeUsd: number;
   maxProjectSizeUsd: number;
   generalLiabilityLimitUsd: number;
@@ -187,13 +193,16 @@ export interface ExtractionMeta {
 
 export interface ExtractedBid {
   id: string;
+  /** A visitor's own file. It lives in their browser tab, not on the site. */
+  isUpload?: boolean;
   filename: string;
   title: string;
   ownerAgency: string;
   state: string;
   cityOrCounty: string;
   solicitationNumber: string | null;
-  primarySector: Sector;
+  /** Empty when an uploaded bid doesn't make its trade clear. The same goes for `state`. */
+  primarySector: Sector | "";
   secondarySectors: string[];
   projectSummaryPlainEnglish: string;
   estimatedValueUsd: number | null;
@@ -243,7 +252,8 @@ export interface BidSummary {
   state: string;
   cityOrCounty: string;
   solicitationNumber: string | null;
-  primarySector: Sector;
+  /** Empty when an uploaded bid doesn't make its trade clear. The same goes for `state`. */
+  primarySector: Sector | "";
   secondarySectors: string[];
   projectSummaryPlainEnglish: string;
   estimatedValueUsd: number | null;
@@ -278,6 +288,8 @@ export interface ComparisonRow {
   page: number | null;
   section: string | null;
   quote: string | null;
+  /** BidGate's own words about the job, for a check that rests on no single quote. */
+  summary?: string | null;
   verifiedInText?: boolean | null;
   quoteMatch?: QuoteMatch | null;
   alternatives?: FieldAlternative[] | null;
@@ -302,6 +314,11 @@ export interface EvaluationResult {
   warningCount: number;
   passCount: number;
   notFoundCount: number;
+  /** Checks the bid gave us something to check, out of all of them. */
+  checksStated: number;
+  checksTotal: number;
+  /** True when the only thing stopping a clean GO is how much the bid leaves out. */
+  heldForMissing: boolean;
   categoryScores: { name: string; score: number; weightPct: number; fullMark: number }[];
   severityCounts: { name: string; count: number; fill: string }[];
   exposureMetrics: ExposureMetric[];
@@ -318,6 +335,7 @@ export interface CitationPreviewTarget {
   page: number | null;
   section: string | null;
   quote: string | null;
+  summary?: string | null;
   plainEnglish: string;
   verifiedInText?: boolean | null;
   quoteMatch?: QuoteMatch | null;

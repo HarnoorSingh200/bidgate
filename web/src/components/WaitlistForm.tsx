@@ -46,7 +46,7 @@ export function WaitlistForm({ source }: { source: "home" | "demo" }) {
         <CheckCircle2 aria-hidden="true" />
         <div>
           <p className={ui.h3}>You&apos;re on the list.</p>
-          <p className={s.note}>We&apos;ll email you when you can check your own bids.</p>
+          <p className={s.note}>We&apos;ll email you when you can check more bids.</p>
         </div>
       </div>
     );

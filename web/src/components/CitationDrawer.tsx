@@ -101,11 +101,29 @@ export function CitationDrawer({ target, onClose }: CitationDrawerProps) {
     };
   }, [target]);
 
-  // Smoothly scroll the stage so the first highlighted clause is centered.
+  // Jump to the first highlighted line. Only the page view scrolls: scrollIntoView would
+  // also scroll the dialog and push its header out of sight.
   useEffect(() => {
     if (!highlightData || highlightData.boxes.length === 0 || viewMode !== "highlight") return;
     const timer = setTimeout(() => {
-      firstBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      const stage = stageRef.current;
+      const box = firstBoxRef.current;
+      const paper = box?.parentElement;
+      if (!stage || !box || !paper) return;
+
+      // Phones only (the CSS ignores --zoom from 768px): enlarge the page until the highlighted
+      // lines fill the width, so the text is as big as it can be without cutting them off.
+      const left = Math.min(...highlightData.boxes.map((b) => b.left));
+      const right = Math.max(...highlightData.boxes.map((b) => b.left + b.width));
+      paper.style.setProperty("--zoom", String(Math.min(1.6, Math.max(1, 0.94 / (right - left)))));
+
+      const boxAt = box.getBoundingClientRect();
+      const stageAt = stage.getBoundingClientRect();
+      stage.scrollTo({
+        top: stage.scrollTop + boxAt.top - stageAt.top - stage.clientHeight * 0.3,
+        left: paper.offsetWidth > stage.clientWidth ? paper.offsetLeft - stage.offsetLeft + left * paper.offsetWidth - 8 : 0,
+        behavior: "instant",
+      });
     }, 180);
     return () => clearTimeout(timer);
   }, [highlightData, viewMode]);
@@ -123,7 +141,7 @@ export function CitationDrawer({ target, onClose }: CitationDrawerProps) {
       ref={dialogRef}
       aria-labelledby="citation-drawer-title"
       {...({ closedby: "any" } as Record<string, string>)}
-      className={v.dialog}
+      className={`${v.dialog} ${v.proof}`}
     >
       {target && (
         <>
@@ -142,34 +160,43 @@ export function CitationDrawer({ target, onClose }: CitationDrawerProps) {
                 {matchState === "exact" && (
                   <span className={v.tag} data-tone="verified">
                     <CheckCircle2 aria-hidden="true" />
-                    Quote matches the page word for word
+                    <span className={v.long}>Quote matches the page word for word</span>
+                    <span className={v.short} aria-hidden="true">
+                      Word for word
+                    </span>
                   </span>
                 )}
                 {matchState === "close" && (
                   <span className={v.tag} data-tone="paraphrase">
                     <AlertTriangle aria-hidden="true" />
-                    Close match: wording on the page differs slightly
+                    <span className={v.long}>Close match: wording on the page differs slightly</span>
+                    <span className={v.short} aria-hidden="true">
+                      Close match
+                    </span>
                   </span>
                 )}
                 {matchState === "none" && (
                   <span className={v.tag} data-tone="paraphrase">
                     <AlertTriangle aria-hidden="true" />
-                    Quote not found on this page — check it
+                    <span className={v.long}>Quote not found on this page — check it</span>
+                    <span className={v.short} aria-hidden="true">
+                      Not on page, check
+                    </span>
                   </span>
                 )}
               </div>
               <h1 id="citation-drawer-title" className={v.title}>
                 {target.title}
               </h1>
-              <p className={v.sub}>
+              <p className={`${v.sub} ${v.file}`}>
                 {target.filename}
                 {target.section ? `, ${target.section}` : ""}
               </p>
               {target.reviewReason && <p className={v.sub}>{target.reviewReason}</p>}
             </div>
             <div className={v.headActions}>
-              <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className={v.hbtn}>
-                Open page {pageNum} <ExternalLink aria-hidden="true" />
+              <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className={`${v.hbtn} ${v.open}`}>
+                <span className={v.long}>Open page {pageNum}</span> <ExternalLink aria-hidden="true" />
               </a>
               <button
                 type="button"
@@ -185,9 +212,11 @@ export function CitationDrawer({ target, onClose }: CitationDrawerProps) {
 
           <div className={v.split}>
             <div className={v.side}>
-              <section>
-                <h2 className={v.sideTitle}>What the bid says</h2>
-                {target.quote ? (
+              <section className={v.says}>
+                <h2 className={v.sideTitle}>{target.summary ? "The job, in BidGate's words" : "What the bid says"}</h2>
+                {target.summary ? (
+                  <p className={v.plain}>{target.summary} This is an AI summary, not a quote from the bid.</p>
+                ) : target.quote ? (
                   <blockquote className={v.quote}>&ldquo;{target.quote}&rdquo;</blockquote>
                 ) : (
                   <div className={v.noQuote}>
@@ -197,7 +226,7 @@ export function CitationDrawer({ target, onClose }: CitationDrawerProps) {
                   </div>
                 )}
               </section>
-              <section>
+              <section className={v.means}>
                 <h2 className={v.sideTitle}>What it means for you</h2>
                 <p className={v.plain}>{target.plainEnglish}</p>
                 {alternativesText(target.alternatives, formatUsd) && (
@@ -225,8 +254,9 @@ export function CitationDrawer({ target, onClose }: CitationDrawerProps) {
                   {highlightData.matchMethod === "none" && (
                     <>
                       <FileText aria-hidden="true" />
-                      Showing page {highlightData.page}. The exact line couldn&apos;t be pinned, so read the page
-                      yourself.
+                      {target.quote
+                        ? `Showing page ${highlightData.page}. The exact line couldn't be pinned, so read the page yourself.`
+                        : `Showing page ${highlightData.page}. There is no line to highlight.`}
                     </>
                   )}
                 </p>

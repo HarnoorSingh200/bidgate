@@ -98,15 +98,14 @@
       "value": 5000000,
       "display": "$5 million aggregate",
       "condition": null,
-      "status": "needs_review",
+      "status": "found",
       "page": 123,
       "section": "MINIMUM INSURANCE AMOUNTS",
-      "quote": "Bodily Injury $5 million aggregate",
+      "quote": "$2 million per occurrence $5 million aggregate",
       "plainEnglish": "General liability aggregate limit is $5 million.",
-      "quoteMatch": "close",
-      "verifiedInText": false,
-      "valueInQuote": true,
-      "reviewReason": "The quoted text does not mention liability insurance."
+      "quoteMatch": "exact",
+      "verifiedInText": true,
+      "valueInQuote": true
     },
     "umbrellaMinUsd": {
       "value": null,
@@ -135,15 +134,15 @@
     },
     "prevailingWageRequired": {
       "value": true,
-      "wageLaw": "Davis-Bacon Act",
+      "wageLaw": "California prevailing wage, Davis-Bacon Act",
       "wageScheduleAttached": null,
       "status": "found",
-      "page": 29,
-      "section": "Davis-Bacon and Related Act Provisions",
-      "quote": "The requirements of 29 CFR Part 5 and the State DOT's U.S. DOT-approved DBE program are incorporated by reference.",
-      "plainEnglish": "Prevailing wage required under the Davis-Bacon Act.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "page": 146,
+      "section": "19. Prevailing Wage",
+      "quote": "CONTRACTOR and its subcontractors shall pay all workers employed on the Project the higher of either the rates determined by the Director of the California Department of Industrial Relations (\"DIR\") or, when applicable, the Davis-Bacon Federal wage rates",
+      "plainEnglish": "Pay the higher of the California prevailing wage or the federal Davis-Bacon rate.",
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     "plaRequired": {
       "value": null,
@@ -177,8 +176,8 @@
       "section": "Notice to Bidders",
       "quote": "THIS PROJECT IS SUBJECT TO THE 'BUY AMERICA' PROVISIONS OF THE SURFACE TRANSPORTATION ASSISTANCE ACT OF 1982 AS AMENDED BY THE INTERMODAL SURFACE TRANSPORTATION EFFICIENCY ACT OF 1991.",
       "plainEnglish": "Buy America provisions required for the project.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     "selfPerformMinPct": {
       "value": 30,
@@ -202,8 +201,8 @@
       "section": "PAYMENT AND RETENTION OF FUNDS",
       "quote": "COUNTY shall generally retain five percent (5%) of the total compensation payable under this Agreement until the Work to be performed has been completed in accordance with this Agreement, as determined by COUNTY, and payment in full of all of CONTRACTOR's subcontractors has been certified.",
       "plainEnglish": "Retainage is 5% of the total compensation.",
-      "quoteMatch": "close",
-      "verifiedInText": false,
+      "quoteMatch": "exact",
+      "verifiedInText": true,
       "valueInQuote": true
     },
     "bidValidityDays": {
@@ -236,8 +235,8 @@
       "section": "Notice to Bidders",
       "quote": "Sealed proposals will be received at the office of the Clerk of the Board of Supervisors at the County Administration Center located at 940 Main Street, Suite 209 in El Centro, California 92243, until 2:30 O'clock p.m. on August 21, 2020 at which time they will be publicly opened and read at the above stated time and place.",
       "plainEnglish": "Sealed proposals to be submitted at the office of the Clerk of the Board of Supervisors.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     }
   },
   "commercialRisks": [
@@ -329,8 +328,8 @@
       "page": 134,
       "section": "11",
       "quote": "CONTRACTOR agrees to the fullest extent permitted by law to indemnify, defend, protect and hold COUNTY and its representatives, officers, directors, designees, employees, agents, successors and assigns harmless from any and all claims, expenses, liabilities, causes of action, demands, losses, penalties, attorneys' fees and costs, in law or equity, of every kind and nature whatsoever arising out of or in connection with CONTRACTOR's negligent acts and omissions or willful misconduct under this Agreement ('Claims'), whether or not arising from the passive negligence of COUNTY, but does not include Claims that are finally determined to be the result of the sole negligence or willful misconduct of COUNTY.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "risk-8",
@@ -342,8 +341,8 @@
       "page": 146,
       "section": "19",
       "quote": "CONTRACTOR and its subcontractors shall pay all workers employed on the Project the higher of either the rates determined by the Director of the California Department of Industrial Relations (\"DIR\") or, when applicable, the Davis-Bacon Federal wage rates as supplemented by the Department of Labor regulations.",
-      "verifiedInText": false,
-      "quoteMatch": "close"
+      "verifiedInText": true,
+      "quoteMatch": "exact"
     },
     {
       "id": "risk-9",
@@ -433,8 +432,8 @@
       "page": 66,
       "section": "10-1.17",
       "quote": "Full compensation for providing 'Surveying and Construction Staking' work shall be considered as included in the contract item as per 'lump sum' and no separate payment shall be therefore.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "risk-16",
@@ -472,8 +471,8 @@
       "page": 132,
       "section": "9.1",
       "quote": "COUNTY shall generally retain five percent (5%) of the total compensation payable under this Agreement until the Work to be performed has been completed in accordance with this Agreement, as determined by COUNTY, and payment in full of all of CONTRACTOR's subcontractors has been certified.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     }
   ],
   "complianceChecklist": [
@@ -567,11 +566,11 @@
       "category": "Eligibility",
       "mandatory": true,
       "plainEnglish": "Bidder must certify that the bid is genuine and not collusive.",
-      "page": 70,
+      "page": 106,
       "section": null,
-      "quote": "The bidder shall execute the CERTIFICATION WITH REGARD TO THE PERFORMANCE OF PREVIOUS CONTRACTS OR SUBCONTRACTS SUBJECT TO THE EQUAL OPPORTUNITY CLAUSE AND THE FILING OF REQUIRED REPORTS located in the proposal.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quote": "NONCOLLUSION AFFIDAVIT TO BE EXECUTED BY BIDDER AND SUBMITTED WITH BID",
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "chk-9",
@@ -582,8 +581,8 @@
       "page": 104,
       "section": null,
       "quote": "In accordance with Public Contract Code Section 10162, the Bidder shall complete, under penalty of perjury, the following questionnaire.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "chk-10",
@@ -618,8 +617,8 @@
       "page": 111,
       "section": null,
       "quote": "The bidder, proposed subcontractor, hereby certifies that he has, has not, participated in a previous contract or subcontract subject to the equal opportunity clauses, as required by Executive Orders 10925, 11114, or 11246, and that, where required, he has filed with the Joint Reporting Committee, the Director of the Office of Federal Contract Compliance, a Federal Government contracting or administering agency, or the former President's Committee on Equal Employment Opportunity, all reports due under the applicable filling requirements.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "chk-13",
@@ -668,7 +667,7 @@
     "estimatedAwsCostUsd": 0.1531,
     "textractCostUsd": 0.075,
     "bedrockCostUsd": 0.0781,
-    "verifiedCitations": 31,
+    "verifiedCitations": 43,
     "totalCitationsChecked": 47,
     "fileSizeMb": 10.61,
     "pagesRead": 170,

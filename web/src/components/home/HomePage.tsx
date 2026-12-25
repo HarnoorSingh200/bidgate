@@ -375,10 +375,10 @@ export function HomePage() {
         <section id="waitlist" className={s.waitlist} aria-labelledby="waitlist-title">
           <div>
             <h2 id="waitlist-title" className={s.sectionTitle}>
-              Be first to check your own bids.
+              Got more bids than the free limit?
             </h2>
             <p className={s.waitlistSub}>
-              The demo runs on six real bids we&apos;ve already read. Next is yours. Leave your email and we&apos;ll tell you when it opens.
+              You can check your own PDF in the demo, but only a few a day for all visitors together. Leave your email and we&apos;ll tell you when you can check more.
             </p>
           </div>
           <div className={s.waitlistCard}>
@@ -405,7 +405,7 @@ export function HomePage() {
           <Link href="/demo" className={s.btnDark}>
             Try the demo
           </Link>
-          <p>Six real bid packages loaded. No sign-up.</p>
+          <p>Use a real bid or bring your own. No sign-up.</p>
         </section>
       </main>
 

@@ -240,7 +240,8 @@
   position: relative;
   z-index: 3;
   margin-top: auto;
-  max-width: 560px;
+  /* Narrower on small laptops, so the tilted pages on the right never cover the text. */
+  max-width: min(560px, 42vw);
   display: grid;
   gap: 16px;
   padding-bottom: 28px;
@@ -296,6 +297,7 @@
     display: none;
   }
   .heroFoot {
+    max-width: 560px;
     margin-top: 32px;
   }
 }

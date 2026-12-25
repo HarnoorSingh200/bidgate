@@ -8,6 +8,7 @@ Supports both:
 from __future__ import annotations
 
 import argparse
+import difflib
 import io
 import json
 import re
@@ -212,42 +213,147 @@ def get_or_fetch_textract_lines(
     return lines
 
 
-def match_textract_lines(lines: list[dict[str, Any]], quote: str) -> list[dict[str, float]]:
-    """Match normalized quote phrases/tokens against Textract OCR LINE bounding boxes."""
-    nq = normalize_text(quote)
-    if not nq:
-        return []
-    q_tokens = [tok for tok in nq.split(" ") if len(tok) >= 3]
-    q_set = set(q_tokens)
-    if not q_set:
-        return []
+def _page_tokens(lines: list[dict[str, Any]]) -> tuple[list[str], list[int]]:
+    """All OCR words on the page in reading order, and which line each word is on."""
+    tokens: list[str] = []
+    owner: list[int] = []
+    for i, item in enumerate(lines):
+        for tok in normalize_text(item.get("text", "")).split():
+            tokens.append(tok)
+            owner.append(i)
+    return tokens, owner
 
-    scored: list[tuple[float, dict[str, float]]] = []
-    for item in lines:
-        lt = normalize_text(item.get("text", ""))
-        if not lt:
-            continue
-        l_tokens = [tok for tok in lt.split(" ") if len(tok) >= 3]
-        if not l_tokens:
-            continue
-        if lt in nq and len(lt) >= 10:
-            scored.append((1.0, item["box"]))
-            continue
-        if nq in lt and len(nq) >= 6:
-            scored.append((1.0, item["box"]))
-            continue
-        overlap = sum(1 for tok in l_tokens if tok in q_set)
-        line_ratio = overlap / len(l_tokens)
-        quote_ratio = overlap / len(q_set)
-        if (overlap >= 2 and line_ratio >= 0.4) or (overlap >= 3) or (quote_ratio >= 0.55):
-            scored.append((max(line_ratio, quote_ratio), item["box"]))
 
-    scored.sort(key=lambda pair: -pair[0])
-    chosen = [
-        clamp_box(b["left"], b["top"], b["width"], b["height"], pad=0.005)
-        for _sc, b in scored[:12]
+def _line_gap(lines: list[dict[str, Any]], i: int, chosen: set[int]) -> float:
+    """Vertical distance (share of page height) from line i to the nearest chosen line."""
+    a = lines[i]["box"]
+    gaps = [
+        max(0.0, a["top"] - (b["top"] + b["height"]), b["top"] - (a["top"] + a["height"]))
+        for b in (lines[k]["box"] for k in chosen)
     ]
-    return merge_same_line_boxes(chosen)
+    return min(gaps, default=0.0)
+
+
+def _match_part(lines: list[dict[str, Any]], tokens: list[str], owner: list[int], words: list[str]) -> set[int]:
+    """Line numbers holding one unbroken part of a quote."""
+    n, m = len(words), len(tokens)
+    # 1. The whole part as one continuous run.
+    for j in range(m - n + 1):
+        if tokens[j : j + n] == words:
+            return set(owner[j : j + n])
+
+    # 2. Otherwise build it from the longest runs of words found on the page. This copes with
+    # OCR slips, and with columns and tables where the reading order jumps around.
+    vocab = list(dict.fromkeys(words))
+    fixed: dict[str, str] = {}
+    for tok in set(tokens) - set(vocab):
+        if len(tok) >= 4 and tok.isalpha():
+            close = difflib.get_close_matches(tok, vocab, n=1, cutoff=0.8)
+            if close:
+                fixed[tok] = close[0]
+    page = [fixed.get(tok, tok) for tok in tokens]
+
+    runs: list[tuple[int, int, int]] = []  # (length, quote start, page start)
+    prev = [0] * (m + 1)
+    for i in range(n):
+        cur = [0] * (m + 1)
+        for j in range(m):
+            if words[i] == page[j]:
+                cur[j + 1] = prev[j] + 1
+        for j in range(m):
+            length = cur[j + 1]
+            if length >= 2 and (i + 1 == n or j + 1 == m or words[i + 1] != page[j + 1]):
+                runs.append((length, i - length + 1, j - length + 1))
+        prev = cur
+
+    used = [False] * n
+    chosen: set[int] = set()
+    longest = 0
+    while True:
+        best: tuple[int, float, int, int] | None = None
+        for length, qi, pj in runs:
+            # Cut the run down to the quote words not explained yet.
+            start = 0
+            while start < length and used[qi + start]:
+                start += 1
+            end = start
+            while end < length and not used[qi + end]:
+                end += 1
+            size = end - start
+            if size < 2:
+                continue
+            gap = max(_line_gap(lines, owner[k], chosen) for k in (pj + start, pj + end - 1)) if chosen else 0.0
+            # The first run must be 3+ words; short later runs must sit right beside it.
+            if not chosen and size < min(3, n):
+                continue
+            if chosen and ((size < 3 and gap > 0.02) or (size < 6 and gap > 0.08)):
+                continue
+            key = (size, -gap, qi + start, pj + start)
+            if best is None or key[:2] > best[:2]:
+                best = key
+        if best is None:
+            break
+        size, _, qi, pj = best
+        used[qi : qi + size] = [True] * size
+        chosen.update(owner[pj : pj + size])
+        longest = max(longest, size)
+
+    # Too little of the quote found: better no box than a wrong one.
+    if sum(used) < 0.4 * n and longest < 5:
+        return set()
+
+    # A phrase said twice can leave a short wrapped line unclaimed. Take a line of 2+ words that
+    # is wholly in the quote and sits right beside a chosen line in the same column.
+    text = " " + " ".join(words) + " "
+    for i in range(len(lines)):
+        own = [page[j] for j in range(m) if owner[j] == i]
+        if i in chosen or len(own) < 2 or " " + " ".join(own) + " " not in text:
+            continue
+        a = lines[i]["box"]
+        beside = {
+            k
+            for k in chosen
+            if min(a["left"] + a["width"], lines[k]["box"]["left"] + lines[k]["box"]["width"])
+            > max(a["left"], lines[k]["box"]["left"])
+        }
+        if beside and _line_gap(lines, i, beside) <= 0.005:
+            chosen.add(i)
+    return chosen
+
+
+def match_textract_line_numbers(lines: list[dict[str, Any]], quote: str) -> list[int]:
+    """Which Textract LINE blocks the quote is on. Parts split by "..." are found separately."""
+    tokens, owner = _page_tokens(lines)
+    found: set[int] = set()
+    for part in re.split(r"\.{3,}|\u2026", quote):
+        words = normalize_text(part).split()
+        if words:
+            found |= _match_part(lines, tokens, owner, words)
+    return sorted(found)
+
+
+def separate_boxes(boxes: list[dict[str, float]]) -> list[dict[str, float]]:
+    """Stop padded boxes of neighbouring lines overlapping: split the overlap down the middle."""
+    out = sorted((dict(b) for b in boxes), key=lambda b: b["top"])
+    for i, upper in enumerate(out):
+        for lower in out[i + 1 :]:
+            overlap = upper["top"] + upper["height"] - lower["top"]
+            side = min(upper["left"] + upper["width"], lower["left"] + lower["width"]) - max(upper["left"], lower["left"])
+            if overlap > 0 and side > 0:
+                middle = round(lower["top"] + overlap / 2, 5)
+                bottom = lower["top"] + lower["height"]
+                upper["height"] = round(max(0.002, middle - upper["top"]), 5)
+                lower["top"] = middle
+                lower["height"] = round(max(0.002, bottom - middle), 5)
+    return out
+
+
+def match_textract_lines(lines: list[dict[str, Any]], quote: str) -> list[dict[str, float]]:
+    """Highlight boxes for the Textract LINE blocks the quote is on."""
+    raw = [dict(lines[i]["box"]) for i in match_textract_line_numbers(lines, quote)]
+    return separate_boxes(
+        [clamp_box(b["left"], b["top"], b["width"], b["height"]) for b in merge_same_line_boxes(raw)]
+    )
 
 
 def render_and_highlight(

@@ -286,3 +286,52 @@
 .empty p {
   margin: 0;
 }
+
+/* ---------------------------------------------------- your own file */
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: 20px;
+  border: 3px dashed var(--asphalt);
+  background: var(--yellow-soft);
+  transition: background-color 0.15s;
+}
+.upload[data-over] {
+  background: var(--yellow);
+  border-style: solid;
+}
+.upload[data-closed] {
+  background: transparent;
+  border: 2px dashed #c9c7bf;
+}
+.uploadText {
+  flex: 1 1 340px;
+  max-width: 68ch;
+  display: grid;
+  gap: 8px;
+  line-height: 1.5;
+}
+.uploadText p {
+  margin: 0;
+}
+.mine {
+  list-style: none;
+  margin: 0 0 0 -10px;
+  padding: 0;
+}
+.mine button {
+  min-height: 40px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .upload > button {
+    width: 100%;
+  }
+}

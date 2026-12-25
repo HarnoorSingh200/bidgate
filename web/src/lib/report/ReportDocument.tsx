@@ -322,7 +322,10 @@ export function ReportDocument({ payload, fonts: F }: { payload: ReportPayload; 
   const profileLines: [string, string][] = [
     ["Trades:", clean((profile.sectors ?? []).join(", "))],
     ["Licensed in:", clean((profile.licensedStates ?? []).join(", "))],
-    ["Bonding:", `${fmtUsd(profile.singleJobBondLimitUsd)} single job`],
+    [
+      "Bonding:",
+      `${fmtUsd(profile.singleJobBondLimitUsd)} single job, ${fmtUsd(profile.aggregateBondLimitUsd)} all jobs (${fmtUsd(profile.currentBondedWorkUsd ?? 0)} in use)`,
+    ],
     [
       "Insurance:",
       `General liability ${fmtUsd(profile.generalLiabilityLimitUsd)}, umbrella ${fmtUsd(profile.umbrellaLimitUsd)}`,
@@ -451,7 +454,11 @@ export function ReportDocument({ payload, fonts: F }: { payload: ReportPayload; 
   const riskHeading = (
     <Heading
       title="3. Risks to price"
-      sub="Terms in the documents that could cost you. Each shows what you decided on the verdict page."
+      sub={
+        bid.isUpload
+          ? "Not checked. In your own files BidGate reads requirements and dates only, so read the contract terms yourself."
+          : "Terms in the documents that could cost you. Each shows what you decided on the verdict page."
+      }
       s={s}
     />
   );
@@ -477,7 +484,7 @@ export function ReportDocument({ payload, fonts: F }: { payload: ReportPayload; 
         >
           <View style={{ width: 412, paddingLeft: 12, paddingRight: 14, paddingTop: 11, paddingBottom: 12 }}>
             <Text style={bandText(F.sans, 8, 10.5, v.sub)}>
-              {clean(`${bid.ownerAgency ?? ""}, ${bid.state ?? ""}  |  ${bid.totalPages ?? 0} pages  |  ${bid.primarySector ?? ""}`)}
+              {clean(`${[bid.ownerAgency, bid.state].filter(Boolean).join(", ")}  |  ${[`${bid.totalPages ?? 0} pages`, bid.primarySector].filter(Boolean).join("  |  ")}`)}
             </Text>
             <Text style={[bandText(F.displayB, 11, 14.5), { marginTop: 3 }]}>{clean(bid.title ?? "Untitled bid")}</Text>
             <Text style={[bandText(F.display, v.wordSize, v.wordSize * 1.05), { marginTop: 4 }]}>{v.word}</Text>
@@ -498,6 +505,7 @@ export function ReportDocument({ payload, fonts: F }: { payload: ReportPayload; 
             >
               <Text style={s.st(F.display, 28, 32, C.asphalt)}>{clean(ev.overallScore ?? 0)}</Text>
               <Text style={[s.label, { marginTop: 4 }]}>Fit score out of 100</Text>
+              <Text style={[s.label, { marginTop: 2 }]}>{`${ev.checksStated} of ${ev.checksTotal} checks stated`}</Text>
             </View>
             {generatedAt ? (
               <Text style={[bandText(F.sans, 7.2, 9, v.sub), { marginTop: 6 }]}>{clean(`Made ${generatedAt}`)}</Text>

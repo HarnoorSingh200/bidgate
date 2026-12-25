@@ -60,10 +60,10 @@
       "status": "found",
       "page": 7,
       "section": "00100",
-      "quote": "Bid bonds payable to the Treasurer of the State of Washington in an amount equal to at least five-percent of the bid",
+      "quote": "bid bond payable to the Treasurer of the State of Washington in an amount equal to at least five-percent of the bid",
       "plainEnglish": "Bid bond required at 5% of bid amount.",
-      "quoteMatch": "close",
-      "verifiedInText": false,
+      "quoteMatch": "exact",
+      "verifiedInText": true,
       "valueInQuote": true
     },
     "performancePaymentBondPct": {
@@ -234,8 +234,8 @@
       "section": "00706.04B",
       "quote": "Owner shall retain 5 percent of the amount of each progress payment until 30 days after Final Acceptance and receipt of all documents required by law or the Contract Documents.",
       "plainEnglish": "5% retainage is required on each progress payment.",
-      "quoteMatch": "close",
-      "verifiedInText": false,
+      "quoteMatch": "exact",
+      "verifiedInText": true,
       "valueInQuote": true,
       "alternatives": [
         {
@@ -275,10 +275,10 @@
       "status": "found",
       "page": 8,
       "section": "00100",
-      "quote": "Hand delivery; Courier service; Allow sufficient amount of time; Third party (i.e. Federal Express, United Parcel Service) for overnight delivery",
+      "quote": "Hand delivery; • Courier service; • Allow sufficient amount of time; • Third party (i.e. Federal Express, United Parcel Service) for overnight delivery",
       "plainEnglish": "Submission channels include hand delivery, courier service, or third-party overnight delivery.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     }
   },
   "commercialRisks": [
@@ -331,8 +331,8 @@
       "page": 47,
       "section": "00705.03",
       "quote": "Contractor shall defend, indemnify, and hold Owner harmless from any costs, expenses, and liabilities arising out of the infringement by Contractor of any patent, copyright, or other intellectual property right used in the Work.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "risk-5",
@@ -344,8 +344,8 @@
       "page": 47,
       "section": "00705.04",
       "quote": "Contractor shall pay the prevailing rate of wages to all workers, laborers, or mechanics employed in the performance of any part of the Work in accordance with RCW 39.12.",
-      "verifiedInText": false,
-      "quoteMatch": "close"
+      "verifiedInText": true,
+      "quoteMatch": "exact"
     },
     {
       "id": "risk-6",
@@ -370,8 +370,8 @@
       "page": 59,
       "section": "00705.22",
       "quote": "Contractor shall defend, indemnify, and hold Owner and A/E harmless from and against all claims, demands, losses, damages, or costs.",
-      "verifiedInText": false,
-      "quoteMatch": "close"
+      "verifiedInText": true,
+      "quoteMatch": "exact"
     },
     {
       "id": "risk-8",
@@ -461,8 +461,8 @@
       "page": 90,
       "section": "01012",
       "quote": "Include a line item identified as 'Submittal of Signed Permits, Project Record, and Operation and Maintenance Manuals’ with an assigned value of $1,000. This amount will be withheld from the final payment until Project Engineer has received and approved the above-mentioned document(s).",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     },
     {
       "id": "risk-15",
@@ -587,8 +587,8 @@
       "page": 84,
       "section": "00710.10",
       "quote": "The bidder must as part of the bid, submit the names of the subcontractors with whom the bidder, if awarded the contract, will subcontract for performance of the work.",
-      "quoteMatch": "close",
-      "verifiedInText": false
+      "quoteMatch": "exact",
+      "verifiedInText": true
     }
   ],
   "preBidRfis": [
@@ -657,9 +657,9 @@
       "pages": [
         109
       ],
-      "quote": "SHOR14-0010 will expire on September 21, 2022. A single one-year extension is hereby granted for SHOR14-0010 with an expiration date of September 21, 2023.",
-      "quoteMatch": "close",
-      "verifiedInText": false,
+      "quote": "A single one-year extension is hereby granted for SHOR14-0010 with an expiration date of September 21, 2023.",
+      "quoteMatch": "exact",
+      "verifiedInText": true,
       "source": "ambiguity"
     }
   ],
@@ -696,7 +696,7 @@
     "estimatedAwsCostUsd": 0.089,
     "textractCostUsd": 0.0015,
     "bedrockCostUsd": 0.0875,
-    "verifiedCitations": 30,
+    "verifiedCitations": 39,
     "totalCitationsChecked": 41,
     "fileSizeMb": 6.91,
     "requirementsRerun": {
